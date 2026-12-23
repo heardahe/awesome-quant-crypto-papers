@@ -9,6 +9,8 @@ Generates:
   - docs/figures/03_reputation_tiers_and_github_leaders.png
   - docs/figures/04_temporal_evolution_and_market_heatmap.png
   - docs/figures/05_claimed_performance_landscape.png
+  - docs/figures/06_popularity_vs_claims_and_rigor.png
+  - docs/figures/07_claimed_vs_recalculated_reality.png
   - docs/index.html (self-contained, zero-CDN GitHub Pages interactive explorer)
 """
 
@@ -39,8 +41,38 @@ DATA_DIR = ROOT / "data"
 FIG_DIR = ROOT / "docs" / "figures"
 CATALOG_PATH = DATA_DIR / "catalog.json"
 BENCHMARKS_PATH = DATA_DIR / "claimed_benchmarks.json"
+RECALC_PATH = DATA_DIR / "claimed_vs_recalculated.json"
 SUMMARY_PATH = DATA_DIR / "analytics_summary.json"
 HTML_PATH = ROOT / "docs" / "index.html"
+
+
+def _avg_ranks(arr: np.ndarray) -> np.ndarray:
+    order = np.argsort(arr, kind="mergesort")
+    ranks = np.empty(len(arr), dtype=float)
+    i = 0
+    while i < len(arr):
+        j = i
+        while j + 1 < len(arr) and arr[order[j + 1]] == arr[order[i]]:
+            j += 1
+        avg_r = 0.5 * (i + j) + 1.0
+        for k in range(i, j + 1):
+            ranks[order[k]] = avg_r
+        i = j + 1
+    return ranks
+
+
+def pearson_corr(x: List[float], y: List[float]) -> float:
+    ax, ay = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    if len(ax) < 3 or np.std(ax) == 0 or np.std(ay) == 0:
+        return float("nan")
+    return float(np.corrcoef(ax, ay)[0, 1])
+
+
+def spearman_corr(x: List[float], y: List[float]) -> float:
+    ax, ay = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    if len(ax) < 3:
+        return float("nan")
+    return pearson_corr(_avg_ranks(ax).tolist(), _avg_ranks(ay).tolist())
 
 
 # ---------------------------------------------------------------------------
@@ -755,6 +787,335 @@ def render_claimed_performance_landscape(benchmarks: List[Dict[str, Any]], out_p
 
 
 # ---------------------------------------------------------------------------
+# 7B. Chart 6: Popularity (Stars & Citations) vs. Claimed Metrics & Fee Rigor
+# ---------------------------------------------------------------------------
+
+def render_popularity_vs_claims(benchmarks: List[Dict[str, Any]], out_path: Path) -> Dict[str, Any]:
+    setup_mpl_style()
+    fig, axes = plt.subplots(2, 2, figsize=(19.8, 11.4), dpi=160)
+    fig.subplots_adjust(wspace=0.28, hspace=0.34, left=0.07, right=0.97, top=0.88, bottom=0.08)
+    ax1, ax2, ax3, ax4 = axes.flat
+
+    fig.suptitle(
+        "Hype vs. Rigor (N = 155) — Popularity (GitHub Stars & Citations) vs. Claimed Sharpe, MDD & Fee Transparency",
+        fontsize=15.5,
+        fontweight="bold",
+        y=0.96,
+    )
+    fig.text(
+        0.5,
+        0.922,
+        "Empirical relationship between community/academic popularity and author-reported trading claims across archived quantitative finance manuscripts",
+        ha="center",
+        fontsize=10.3,
+        color="#94A3B8",
+    )
+
+    ann = [b for b in benchmarks if b["claimed_sharpe_num"] is not None and b["sharpe_scale"] == "Annualized"]
+    mdd_all = [b for b in benchmarks if b["claimed_mdd_pct_num"] is not None]
+    trad = [b for b in benchmarks if b["fee_assumption_category"] != "N/A (Non-Trading)"]
+
+    def fee_col(b: Dict[str, Any]) -> str:
+        c = b["fee_assumption_category"]
+        if "Realistic" in c:
+            return "#34D399"
+        if "Low" in c:
+            return "#FBBF24"
+        return "#FB7185"
+
+    # Panel A: GitHub Stars (log10) vs Claimed Annualized Sharpe
+    s_sr = [b for b in ann if (b.get("github_stars") or 0) > 0]
+    xs_s = [math.log10(b["github_stars"]) for b in s_sr]
+    ys_s = [float(b["claimed_sharpe_num"]) for b in s_sr]
+    rho_ss, r_ss = spearman_corr(xs_s, ys_s), pearson_corr(xs_s, ys_s)
+    ax1.scatter(xs_s, ys_s, s=95, c=[fee_col(b) for b in s_sr], edgecolor="#0B1120", linewidth=1.0, zorder=5)
+    # Trend line
+    m1, b1 = np.polyfit(xs_s, ys_s, 1)
+    xl1 = np.linspace(min(xs_s) - 0.15, max(xs_s) + 0.15, 50)
+    ax1.plot(xl1, m1 * xl1 + b1, color="#94A3B8", linestyle="--", linewidth=1.3, alpha=0.8)
+
+    star_annots = {
+        "tradingagents": ("TradingAgents (122k Stars, 0-fee)", (-160, -14)),
+        "microsoft_rd_agent_quant": ("R&D-Agent (15k Stars, Net)", (-145, 9)),
+        "finrl": ("FinRL (17k Stars)", (-85, -16)),
+        "autoalpha_kdd20": ("AutoAlpha (29 Stars, Net)", (8, 3)),
+        "fincon_neurips24": ("FinCon (72 Stars)", (8, -6)),
+        "finmem": ("FinMem (972 Stars)", (8, 3)),
+        "momentum_transformer_21": ("Mom.Trans (645 Stars, 0bps)", (-162, 6)),
+        "macrohft_kdd24": ("MacroHFT (139 Stars)", (8, -4)),
+    }
+    for b, x, y in zip(s_sr, xs_s, ys_s):
+        if b["id"] in star_annots:
+            lbl, off = star_annots[b["id"]]
+            ax1.annotate(lbl, (x, y), xytext=off, textcoords="offset points", fontsize=8.0, color="#E2E8F0", fontweight="bold")
+
+    ax1.set_xticks([1, 2, 3, 4, 5])
+    ax1.set_xticklabels(["10", "100", "1k", "10k", "100k"])
+    ax1.set_xlabel("GitHub Stars (Log Scale)")
+    ax1.set_ylabel("Claimed Annualized Sharpe Ratio")
+    ax1.set_title(f"A) GitHub Hype vs. Claimed Sharpe (n = {len(s_sr)} | Spearman ρ = {rho_ss:+.2f}, r = {r_ss:+.2f})", fontweight="bold", pad=10)
+    ax1.grid(True, linestyle="--", alpha=0.4)
+
+    from matplotlib.patches import Patch
+    ax1.legend(
+        handles=[
+            Patch(facecolor="#34D399", label="Realistic / Explicit Fees"),
+            Patch(facecolor="#FBBF24", label="Low Fees (<5 bps)"),
+            Patch(facecolor="#FB7185", label="Zero / Unspecified Fees"),
+        ],
+        loc="upper left",
+        facecolor="#1E293B",
+        edgecolor="#475569",
+        fontsize=8.2,
+    )
+
+    # Panel B: Academic Citations (log10) vs Claimed Annualized Sharpe
+    c_sr = [b for b in ann if (b.get("citations_num") or 0) > 0]
+    xs_c = [math.log10(b["citations_num"]) for b in c_sr]
+    ys_c = [float(b["claimed_sharpe_num"]) for b in c_sr]
+    rho_cs, r_cs = spearman_corr(xs_c, ys_c), pearson_corr(xs_c, ys_c)
+    ax2.scatter(xs_c, ys_c, s=95, c=[fee_col(b) for b in c_sr], edgecolor="#0B1120", linewidth=1.0, zorder=5)
+    m2, b2 = np.polyfit(xs_c, ys_c, 1)
+    xl2 = np.linspace(min(xs_c) - 0.1, max(xs_c) + 0.1, 50)
+    ax2.plot(xl2, m2 * xl2 + b2, color="#94A3B8", linestyle="--", linewidth=1.3, alpha=0.8)
+
+    cit_annots = {
+        "alpha_gpt_23": ("Alpha-GPT (120 cit, 0-fee)", (8, -4)),
+        "autoalpha_kdd20": ("AutoAlpha (180 cit, Net)", (8, 4)),
+        "fundamentals_perpetual_futures_he_22": ("Perp Arb (100 cit, Net)", (-110, 8)),
+        "deep_momentum_networks_19": ("DMN (400 cit, 0bps)", (8, 2)),
+        "gu_kelly_xiu_rfs20": ("Gu-Kelly-Xiu (4k cit)", (-105, 8)),
+        "garleanu_pedersen_dynamic_trading_13": ("Gârleanu-Pedersen (1.6k cit, Net)", (-155, 8)),
+        "finrl": ("FinRL (500 cit)", (8, -6)),
+    }
+    for b, x, y in zip(c_sr, xs_c, ys_c):
+        if b["id"] in cit_annots:
+            lbl, off = cit_annots[b["id"]]
+            ax2.annotate(lbl, (x, y), xytext=off, textcoords="offset points", fontsize=8.0, color="#E2E8F0", fontweight="bold")
+
+    ax2.set_xticks([1.7, 2.0, 2.7, 3.0, 3.6])
+    ax2.set_xticklabels(["50", "100", "500", "1,000", "4,000"])
+    ax2.set_xlabel("Academic Citations (Log Scale)")
+    ax2.set_ylabel("Claimed Annualized Sharpe Ratio")
+    ax2.set_title(f"B) Academic Citations vs. Claimed Sharpe (n = {len(c_sr)} | Spearman ρ = {rho_cs:+.2f}, r = {r_cs:+.2f})", fontweight="bold", pad=10)
+    ax2.grid(True, linestyle="--", alpha=0.4)
+
+    # Panel C: The Realism Law — Citations (log10) vs Claimed MDD (%)
+    c_mdd = [b for b in mdd_all if (b.get("citations_num") or 0) > 0]
+    xs_m = [math.log10(b["citations_num"]) for b in c_mdd]
+    ys_m = [float(b["claimed_mdd_pct_num"]) for b in c_mdd]
+    rho_cm, r_cm = spearman_corr(xs_m, ys_m), pearson_corr(xs_m, ys_m)
+    ax3.scatter(xs_m, ys_m, s=105, c="#38BDF8", edgecolor="#0B1120", linewidth=1.0, zorder=5)
+    m3, b3 = np.polyfit(xs_m, ys_m, 1)
+    xl3 = np.linspace(min(xs_m) - 0.1, max(xs_m) + 0.1, 50)
+    ax3.plot(xl3, m3 * xl3 + b3, color="#34D399", linestyle="--", linewidth=1.6, alpha=0.9)
+
+    mdd_annots = {
+        "gu_kelly_xiu_rfs20": ("Gu-Kelly-Xiu (4k cit | MDD 51.8%)", (-168, -15)),
+        "tra_kdd21": ("TRA (150 cit | 23.1%)", (8, 3)),
+        "deep_momentum_networks_19": ("DMN (400 cit | 20.9%)", (8, 3)),
+        "finrl": ("FinRL (500 cit | 11.5%)", (8, -6)),
+        "finagent_kdd24": ("FinAgent (120 cit | 12.7%)", (8, 4)),
+        "alpha_gpt_23": ("Alpha-GPT (120 cit | 2.4%)", (8, -11)),
+        "fundamentals_perpetual_futures_he_22": ("Perp Arb (100 cit | 2.6%)", (8, 8)),
+    }
+    for b, x, y in zip(c_mdd, xs_m, ys_m):
+        if b["id"] in mdd_annots:
+            lbl, off = mdd_annots[b["id"]]
+            ax3.annotate(lbl, (x, y), xytext=off, textcoords="offset points", fontsize=8.0, color="#E2E8F0", fontweight="bold")
+
+    ax3.set_xticks([2.0, 2.3, 2.7, 3.0, 3.6])
+    ax3.set_xticklabels(["100", "200", "500", "1,000", "4,000"])
+    ax3.set_xlabel("Academic Citations (Log Scale)")
+    ax3.set_ylabel("Author-Reported Max Drawdown — MDD (%)")
+    ax3.set_title(f"C) The Realism Law: Citations vs. Reported MDD (n = {len(c_mdd)} | Pearson r = {r_cm:+.2f}, ρ = {rho_cm:+.2f})", fontweight="bold", pad=10)
+    ax3.grid(True, linestyle="--", alpha=0.4)
+    ax3.text(
+        0.03,
+        0.84,
+        "Higher-cited landmark studies test multi-decade\nregimes and report honest 20%–52% drawdowns,\nwhereas viral short-window repos report 1%–10%.",
+        transform=ax3.transAxes,
+        fontsize=8.3,
+        color="#CBD5E1",
+        bbox=dict(facecolor="#1E293B", edgecolor="#38BDF8", boxstyle="round,pad=0.4", alpha=0.9),
+    )
+
+    # Panel D: Fee Rigor Rate (% Realistic Fees) Across Popularity Cohorts
+    cohorts = [
+        ("High-Star Repos\n(>= 1,000 Stars)", lambda b: (b.get("github_stars") or 0) >= 1000, "#FB7185"),
+        ("Mid-Star Repos\n(1–999 Stars)", lambda b: 1 <= (b.get("github_stars") or 0) < 1000, "#FB923C"),
+        ("Zero-Star Pure\nAcademic Papers", lambda b: (b.get("github_stars") or 0) == 0, "#34D399"),
+        ("High-Citation\n(>= 500 Cit.)", lambda b: (b.get("citations_num") or 0) >= 500, "#38BDF8"),
+        ("Mid-Citation\n(50–499 Cit.)", lambda b: 50 <= (b.get("citations_num") or 0) < 500, "#60A5FA"),
+        ("Recent / Frontier\n(<50 / Unlisted)", lambda b: (b.get("citations_num") or 0) < 50, "#C084FC"),
+    ]
+    c_labels, c_fee_pcts, c_cols, c_stats = [], [], [], []
+    cohort_export = []
+    for name, pred, col in cohorts:
+        sub_t = [b for b in trad if pred(b)]
+        sub_sr = [b for b in ann if pred(b)]
+        sub_mdd = [b for b in mdd_all if pred(b)]
+        pct_real = 100.0 * sum(1 for b in sub_t if b["fee_assumption_category"] == "Realistic / Explicit Fees") / max(len(sub_t), 1)
+        med_sr = round(statistics.median([float(b["claimed_sharpe_num"]) for b in sub_sr]), 2) if sub_sr else None
+        med_mdd = round(statistics.median([float(b["claimed_mdd_pct_num"]) for b in sub_mdd]), 1) if sub_mdd else None
+        c_labels.append(name)
+        c_fee_pcts.append(pct_real)
+        c_cols.append(col)
+        c_stats.append(f"{pct_real:.0f}% (n={len(sub_t)}) | Med SR: {med_sr if med_sr is not None else '—'} | MDD: {f'{med_mdd:.1f}%' if med_mdd is not None else '—'}")
+        cohort_export.append({
+            "cohort": name.replace("\n", " "),
+            "trading_studies": len(sub_t),
+            "realistic_fee_pct": round(pct_real, 1),
+            "median_claimed_sharpe": med_sr,
+            "median_claimed_mdd_pct": med_mdd,
+        })
+
+    y4 = np.arange(len(c_labels))
+    bars4 = ax4.barh(y4, c_fee_pcts, color=c_cols, height=0.58, edgecolor="#0B1120")
+    ax4.set_yticks(y4)
+    ax4.set_yticklabels(c_labels, fontsize=8.8)
+    ax4.invert_yaxis()
+    ax4.set_xlim(0, 108)
+    ax4.set_xlabel("% of Trading Studies Modeling Realistic Explicit Fees (>= 5 bps)")
+    rho_sf = spearman_corr([math.log10((b.get("github_stars") or 0) + 1) for b in trad], [1.0 if b["fee_assumption_category"] == "Realistic / Explicit Fees" else 0.0 for b in trad])
+    ax4.set_title(f"D) Fee Rigor by Popularity Cohort (Stars vs Fee Rigor ρ = {rho_sf:+.2f})", fontweight="bold", pad=10)
+    ax4.grid(axis="x", linestyle="--", alpha=0.45)
+    for b4, v4, st in zip(bars4, c_fee_pcts, c_stats):
+        ax4.text(v4 + 1.5, b4.get_y() + b4.get_height() / 2, st, va="center", fontsize=8.0, fontweight="bold", color="#F8FAFC")
+
+    fig.savefig(out_path, facecolor=fig.get_facecolor())
+    plt.close(fig)
+
+    # Return structured correlation summary for analytics_summary.json
+    rho_mdd_sr = spearman_corr(
+        [float(b["claimed_mdd_pct_num"]) for b in ann if b["claimed_mdd_pct_num"] is not None],
+        [float(b["claimed_sharpe_num"]) for b in ann if b["claimed_mdd_pct_num"] is not None],
+    )
+    return {
+        "stars_vs_claimed_sharpe": {"n": len(s_sr), "spearman_rho": round(rho_ss, 3), "pearson_r": round(r_ss, 3)},
+        "citations_vs_claimed_sharpe": {"n": len(c_sr), "spearman_rho": round(rho_cs, 3), "pearson_r": round(r_cs, 3)},
+        "citations_vs_claimed_mdd": {"n": len(c_mdd), "spearman_rho": round(rho_cm, 3), "pearson_r": round(r_cm, 3)},
+        "stars_vs_realistic_fee_indicator": {"n": len(trad), "spearman_rho": round(rho_sf, 3)},
+        "claimed_mdd_vs_claimed_sharpe": {"n": sum(1 for b in ann if b["claimed_mdd_pct_num"] is not None), "spearman_rho": round(rho_mdd_sr, 3)},
+        "cohorts": cohort_export,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 7C. Chart 7: Paper Claims vs. Our Real-Friction Recalculated Reality
+# ---------------------------------------------------------------------------
+
+def render_claimed_vs_recalculated(recalcs: List[Dict[str, Any]], out_path: Path) -> Dict[str, Any]:
+    setup_mpl_style()
+    fig = plt.figure(figsize=(20.6, 10.8), dpi=160)
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.35, 1.0], height_ratios=[1.0, 1.0], wspace=0.34, hspace=0.36, left=0.22, right=0.97, top=0.88, bottom=0.09)
+    ax_sr = fig.add_subplot(gs[:, 0])
+    ax_cagr = fig.add_subplot(gs[0, 1])
+    ax_mdd = fig.add_subplot(gs[1, 1])
+
+    paired_sr = [r for r in recalcs if r["claimed_sharpe"] is not None and r["recalc_sharpe"] is not None]
+    rho_gap = spearman_corr([r["claimed_sharpe"] for r in paired_sr], [r["recalc_sharpe"] for r in paired_sr])
+    mean_gap = statistics.mean([r["sharpe_gap"] for r in paired_sr])
+
+    fig.suptitle(
+        "Paper Claim vs. Recalculated Reality — Point-in-Time Binance USDT-M Audit (2020–2026, VIP0 Realistic Fees)",
+        fontsize=15.5,
+        fontweight="bold",
+        y=0.96,
+    )
+    fig.text(
+        0.5,
+        0.922,
+        f"Direct mechanism adaptations tested under zero look-ahead & realistic crypto friction | Claimed vs. Recalculated Sharpe Spearman ρ = {rho_gap:+.3f} (The Execution Inversion)",
+        ha="center",
+        fontsize=10.3,
+        color="#94A3B8",
+    )
+
+    # Panel A: Dumbbell Plot — Claimed Sharpe vs Recalculated VIP0 Sharpe (sorted by Recalculated Sharpe)
+    sr_rows = sorted(paired_sr, key=lambda x: x["recalc_sharpe"])
+    y_pos = np.arange(len(sr_rows))
+    short_names = [textwrap.fill(r["paradigm_short"], width=34) for r in sr_rows]
+
+    for i, r in enumerate(sr_rows):
+        cl, rc = float(r["claimed_sharpe"]), float(r["recalc_sharpe"])
+        line_col = "#34D399" if rc >= cl else "#FB7185"
+        ax_sr.plot([cl, rc], [i, i], color=line_col, linewidth=2.6, alpha=0.85, zorder=3)
+        ax_sr.scatter([cl], [i], s=115, color="#FBBF24", edgecolor="#0B1120", linewidth=1.1, zorder=5, label="Paper Claimed Sharpe" if i == 0 else "")
+        ax_sr.scatter([rc], [i], s=135, marker="D", color="#38BDF8" if rc > 0 else "#F43F5E", edgecolor="#0B1120", linewidth=1.1, zorder=6, label="Recalculated VIP0 Sharpe" if i == 0 else "")
+        gap = rc - cl
+        g_col = "#34D399" if gap >= 0 else "#FDA4AF"
+        x_txt = max(cl, rc) + 0.14
+        ax_sr.text(x_txt, i, f"{cl:+.2f} → {rc:+.2f} ({gap:+.2f})", va="center", fontsize=8.5, fontweight="bold", color=g_col)
+
+    ax_sr.axvline(0.0, color="#64748B", linewidth=1.1, linestyle="--", alpha=0.8)
+    ax_sr.set_yticks(y_pos)
+    ax_sr.set_yticklabels(short_names, fontsize=8.6)
+    ax_sr.set_xlim(-1.9, 5.15)
+    ax_sr.set_xlabel("Annualized Sharpe Ratio (Yellow Circle = Paper Claim | Diamond = Recalculated VIP0 Reality)")
+    ax_sr.set_title(f"A) Sharpe Gap Audit: Paper Claim vs. Recalculated Binance VIP0 (Spearman ρ = {rho_gap:+.2f})", fontweight="bold", pad=10)
+    ax_sr.grid(axis="x", linestyle="--", alpha=0.45)
+    ax_sr.legend(loc="lower right", facecolor="#1E293B", edgecolor="#475569", fontsize=8.6)
+
+    def clean_bar_lbl(r: Dict[str, Any]) -> str:
+        mapping = {
+            "Perp Funding Carry — Fast 1h Naive (He et al. / BIS)": "Perp Carry (Fast 1h)",
+            "Perp Carry + Mom — Smoothed 4h Swing (XS-CarryMom-MN)": "Perp Carry+Mom (4h)",
+            "Deep Momentum / Mom. Transformer / CPD Turning Points": "Deep Mom / CPD",
+            "Financial TSFM & iTransformer Dual-Core (Kronos / iTrans.)": "TSFM / iTrans Dual",
+            "Tabular Cross-Sectional GBDT / ML (Gu-Kelly-Xiu / LightGBM)": "Tabular XS LightGBM",
+            "Sub-Hourly L2 OFI / Microstructure (Cont'14 / Bieganowski'26)": "Sub-Hourly L2 OFI",
+            "Minute-Level Crypto Scalping / HFT (MacroHFT / EarnHFT)": "Minute Crypto HFT",
+            "Hourly BTC ML + Cost Execution Filter (Bysik & Ślepaczuk'26)": "Hourly BTC Cost Filter",
+            "Online Statistical Jump Model Regime Filter (Shu & Mulvey'24)": "Online Jump Model",
+            "Convex Multi-Period MPC & Path Signatures (Gârleanu'13 / Boyd'17 / Futter'23)": "Convex MPC + PathSig",
+        }
+        return mapping.get(r["paradigm_short"], r["paradigm_short"][:22])
+
+    # Panel B: Claimed Annualized Return / ARC vs Recalculated VIP0 CAGR (%)
+    ret_rows = [r for r in recalcs if r["claimed_cagr_or_ret_pct"] is not None and r["recalc_cagr_pct"] is not None]
+    ret_rows = sorted(ret_rows, key=lambda x: x["recalc_cagr_pct"])
+    y_r = np.arange(len(ret_rows))
+    r_lbls = [clean_bar_lbl(r) for r in ret_rows]
+    h = 0.36
+    ax_cagr.barh(y_r + h / 2, [r["claimed_cagr_or_ret_pct"] for r in ret_rows], height=h, color="#FBBF24", alpha=0.88, edgecolor="#0B1120", label="Paper Claimed Return / ARC (%)")
+    ax_cagr.barh(y_r - h / 2, [r["recalc_cagr_pct"] for r in ret_rows], height=h, color="#38BDF8", edgecolor="#0B1120", label="Recalculated VIP0 CAGR (%)")
+    ax_cagr.axvline(0.0, color="#64748B", linewidth=1.0, linestyle="--")
+    ax_cagr.set_yticks(y_r)
+    ax_cagr.set_yticklabels(r_lbls, fontsize=8.3)
+    ax_cagr.set_xlabel("Annualized Return / CAGR (%)")
+    ax_cagr.set_title("B) Claimed Return vs. Recalculated VIP0 CAGR (%)", fontweight="bold", pad=10)
+    ax_cagr.grid(axis="x", linestyle="--", alpha=0.45)
+    ax_cagr.legend(loc="lower right", facecolor="#1E293B", edgecolor="#475569", fontsize=8.0)
+
+    # Panel C: Claimed MDD vs Recalculated VIP0 MDD (%)
+    mdd_rows = [r for r in recalcs if r["claimed_mdd_pct"] is not None and r["recalc_mdd_pct"] is not None]
+    mdd_rows = sorted(mdd_rows, key=lambda x: x["recalc_mdd_pct"])
+    y_m = np.arange(len(mdd_rows))
+    m_lbls = [clean_bar_lbl(r) for r in mdd_rows]
+    ax_mdd.barh(y_m + h / 2, [r["claimed_mdd_pct"] for r in mdd_rows], height=h, color="#C084FC", alpha=0.85, edgecolor="#0B1120", label="Paper Claimed MDD (%)")
+    ax_mdd.barh(y_m - h / 2, [r["recalc_mdd_pct"] for r in mdd_rows], height=h, color="#FB7185", edgecolor="#0B1120", label="Recalculated VIP0 MDD (%)")
+    ax_mdd.set_yticks(y_m)
+    ax_mdd.set_yticklabels(m_lbls, fontsize=8.2)
+    ax_mdd.set_xlabel("Maximum Drawdown — MDD (%) [Lower is Safer]")
+    ax_mdd.set_title("C) Claimed MDD vs. Multi-Cycle Recalculated VIP0 MDD (%)", fontweight="bold", pad=10)
+    ax_mdd.grid(axis="x", linestyle="--", alpha=0.45)
+    ax_mdd.legend(loc="lower right", facecolor="#1E293B", edgecolor="#475569", fontsize=8.0)
+
+    fig.savefig(out_path, facecolor=fig.get_facecolor())
+    plt.close(fig)
+
+    return {
+        "n_paradigms_tested": len(recalcs),
+        "n_paired_sharpe": len(paired_sr),
+        "claimed_vs_recalc_sharpe_spearman_rho": round(rho_gap, 3),
+        "mean_sharpe_gap": round(mean_gap, 2),
+        "confirmed_or_outperformed_count": sum(1 for r in recalcs if "Confirmed" in r["verdict"]),
+        "falsified_count": sum(1 for r in recalcs if "Falsified" in r["verdict"]),
+    }
+
+
+# ---------------------------------------------------------------------------
 # 8. Self-Contained Zero-CDN GitHub Pages Interactive Explorer (docs/index.html)
 # ---------------------------------------------------------------------------
 
@@ -778,6 +1139,7 @@ def build_interactive_html(records: List[Dict[str, Any]], benchmarks: List[Dict[
                 "findings": r["key_findings"],
                 "reputation": r["reputation"],
                 "stars": r.get("github_stars") or 0,
+                "citations": b.get("citations_num") or 0,
                 "paper_url": r.get("paper_url") or "",
                 "repo_url": r.get("repo_url") or "",
                 "eval_type": b.get("evaluation_type", ""),
@@ -930,6 +1292,7 @@ def build_interactive_html(records: List[Dict[str, Any]], benchmarks: List[Dict[
             <option value="sharpe_desc">Highest Claimed Sharpe First (Only With Sharpe)</option>
             <option value="ret_desc">Highest Claimed Return First (Only With Return)</option>
             <option value="stars_desc">Most GitHub Stars First</option>
+            <option value="citations_desc">Most Academic Citations First</option>
             <option value="year_desc">Newest Year First</option>
           </select>
         </div>
@@ -1041,6 +1404,7 @@ def build_interactive_html(records: List[Dict[str, Any]], benchmarks: List[Dict[
       if (srt === 'sharpe_desc') list.sort((a, b) => (b.sharpe_num ?? -999) - (a.sharpe_num ?? -999));
       else if (srt === 'ret_desc') list.sort((a, b) => (b.ret_num ?? -999) - (a.ret_num ?? -999));
       else if (srt === 'stars_desc') list.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+      else if (srt === 'citations_desc') list.sort((a, b) => (b.citations || 0) - (a.citations || 0));
       else if (srt === 'year_desc') list.sort((a, b) => (b.year || 0) - (a.year || 0));
 
       document.getElementById('match-count').textContent = list.length;
@@ -1099,6 +1463,7 @@ def build_interactive_html(records: List[Dict[str, Any]], benchmarks: List[Dict[
 def main() -> int:
     records = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     benchmarks = json.loads(BENCHMARKS_PATH.read_text(encoding="utf-8"))
+    recalcs = json.loads(RECALC_PATH.read_text(encoding="utf-8"))
     assert len(records) == len(benchmarks), f"Catalog ({len(records)}) vs benchmarks ({len(benchmarks)}) mismatch"
 
     tech_counts: Counter = Counter()
@@ -1114,6 +1479,8 @@ def main() -> int:
     render_reputation_distribution(records, FIG_DIR / "03_reputation_tiers_and_github_leaders.png")
     render_temporal_and_heatmap(records, FIG_DIR / "04_temporal_evolution_and_market_heatmap.png")
     render_claimed_performance_landscape(benchmarks, FIG_DIR / "05_claimed_performance_landscape.png")
+    pop_stats = render_popularity_vs_claims(benchmarks, FIG_DIR / "06_popularity_vs_claims_and_rigor.png")
+    recalc_stats = render_claimed_vs_recalculated(recalcs, FIG_DIR / "07_claimed_vs_recalculated_reality.png")
     build_interactive_html(records, benchmarks, keytexts, HTML_PATH)
 
     ann_sr = [b for b in benchmarks if b["claimed_sharpe_num"] is not None and b["sharpe_scale"] == "Annualized"]
@@ -1143,11 +1510,13 @@ def main() -> int:
             "max_net_of_fee_sharpe": round(max(float(b["net_sharpe_after_fees"]) for b in net_sr), 2),
             "max_zero_or_unspecified_fee_sharpe": round(max(float(b["claimed_sharpe_num"]) for b in zero_sr), 2),
         },
+        "popularity_vs_claims_analytics": pop_stats,
+        "claimed_vs_recalculated_analytics": recalc_stats,
         "top_15_keytexts": keytexts[:15],
     }
     SUMMARY_PATH.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[OK] Built 5 figures, analytics_summary.json, and docs/index.html for N={len(records)} entries.")
-    print(json.dumps(summary["claimed_benchmark_stats"], indent=2))
+    print(f"[OK] Built 7 figures, analytics_summary.json, and docs/index.html for N={len(records)} entries.")
+    print(json.dumps({"popularity": pop_stats, "recalculated": recalc_stats}, indent=2))
     return 0
 
 

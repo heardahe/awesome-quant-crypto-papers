@@ -28,7 +28,8 @@
     "metric_context": "Evaluated in a 3-month daily backtest on US tech stocks against Buy-and-Hold and four rule-based strategies, reporting up to +26.62% cumulative return and an 8.21 Sharpe ratio on AAPL.",
     "evidence_page": "p.10-11 (Table 1, Fig. 6), p.19-20",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "openbb_platform",
@@ -59,7 +60,8 @@
     "metric_context": "Open-source AI-powered financial and crypto research terminal providing multi-asset data infrastructure with no accompanying academic paper or trading backtest.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "ai_hedge_fund",
@@ -90,7 +92,8 @@
     "metric_context": "Open-source multi-agent LLM reference framework for financial decision-making and portfolio weighting workflows with no accompanying academic paper or quantitative backtest.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "freqtrade_freqai",
@@ -121,7 +124,8 @@
     "metric_context": "Open-source cryptocurrency algorithmic trading and adaptive ML platform (GBDT and RL) with no accompanying academic paper or benchmark backtest in the archive.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "microsoft_qlib",
@@ -152,7 +156,8 @@
     "metric_context": "Evaluated on a 14-factor daily OHLCV data-processing benchmark across 800 stocks/day against HDF5 and database backends, with no trading backtest reported in the paper.",
     "evidence_page": "p.6-7 (Table 1)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 400
   },
   {
     "id": "kronos_kline_fm",
@@ -183,7 +188,8 @@
     "metric_context": "Evaluated across price, return, volatility, synthetic K-line generation, and a Qlib CSI 300/800 daily backtest, reporting +20.84% average annualized excess return and 1.6491 information ratio for Kronos_large.",
     "evidence_page": "p.1, p.5-6, p.15-18 (Table 10, Fig. 9), p.21, p.28-30 (Tables 14-19)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "ccxt_library",
@@ -214,7 +220,8 @@
     "metric_context": "Open-source universal cryptocurrency exchange connectivity and trading library with no accompanying academic paper or trading backtest.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "google_timesfm",
@@ -245,7 +252,8 @@
     "metric_context": "Evaluated in zero-shot forecasting across Monash (including Bitcoin), Darts, and ETT benchmarks, achieving 0.6846 geometric-mean scaled MAE on Monash with no trading backtest.",
     "evidence_page": "p.6-8 (Fig. 2), p.14-16 (Tables 2-5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 400
   },
   {
     "id": "nautilus_trader",
@@ -276,7 +284,8 @@
     "metric_context": "Open-source Rust and Python event-driven algorithmic trading and L2/L3 order-book backtesting engine with no accompanying academic paper or strategy backtest.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "backtrader",
@@ -307,7 +316,8 @@
     "metric_context": "Open-source Python event-driven backtesting and trading library with no accompanying academic paper or benchmark backtest results.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "hkuds_ai_trader",
@@ -338,7 +348,8 @@
     "metric_context": "Evaluated six LLM agents in live-simulated US, A-share, and crypto markets using Sortino ratio and cumulative return (no Sharpe reported), finding only DeepSeek-v3.1 (-12.18% vs -14.30% CD5) beat the crypto benchmark.",
     "evidence_page": "p.7-10 (Tables 1-2, Fig. 3)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "quantconnect_lean",
@@ -369,7 +380,8 @@
     "metric_context": "Open-source institutional multi-asset algorithmic trading and backtesting engine with no accompanying academic paper or benchmark backtest.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "stefan_jansen_ml4t",
@@ -400,7 +412,8 @@
     "metric_context": "Open-source educational and implementation repository of 150+ notebooks covering ML/DL trading strategies with no standalone academic paper or unified benchmark claim.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "fingpt",
@@ -431,7 +444,8 @@
     "metric_context": "Evaluated on 620,000+ market-reaction-labeled financial news headlines, achieving 82.1% accuracy and 80.9% Macro-F1 with LoRA-SFT and RLSP without a portfolio trading backtest.",
     "evidence_page": "p.7-8 (Tables 1-2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 350
   },
   {
     "id": "hummingbot",
@@ -462,7 +476,8 @@
     "metric_context": "Open-source high-frequency cryptocurrency market-making and arbitrage execution framework with no accompanying academic paper or backtest table.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "facebook_prophet",
@@ -493,7 +508,8 @@
     "metric_context": "Open-source additive time-series forecasting library widely used as a baseline for trend and seasonality modeling, with no attached PDF or trading backtest in the archive.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 6000
   },
   {
     "id": "microsoft_lightgbm",
@@ -524,7 +540,8 @@
     "metric_context": "Evaluated on five large-scale non-financial tabular classification and ranking benchmarks, achieving >20x training speedup over exact GBDT with comparable AUC/NDCG and no financial trading backtest.",
     "evidence_page": "p.1, p.7-8 (Tables 1-4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 22000
   },
   {
     "id": "finrl",
@@ -555,7 +572,8 @@
     "metric_context": "Evaluated on single-stock PPO and DJIA 30 multi-stock TD3/DDPG backtests (2019-2020), reporting a 1.38 Sharpe ratio and +21.40% annualized return with TD3 versus 0.48 for the DJIA benchmark.",
     "evidence_page": "p.7-8 (Tables 1-2, Figs. 4-5)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 500
   },
   {
     "id": "microsoft_rd_agent_quant",
@@ -586,7 +604,8 @@
     "metric_context": "Evaluated in daily Qlib long-only top-k backtests on CSI 300, CSI 500, and NASDAQ 100 with explicit fees, reporting 1.7382-2.1721 Sharpe (denoted IR with r_b=r_f) and +14.21% to +28.40% ARR.",
     "evidence_page": "p.6-9 (Tables 1-3), p.23-25 (Appendix C.4, Tables 7-8)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 1.7382
+    "net_sharpe_after_fees": 1.7382,
+    "citations_num": 0
   },
   {
     "id": "timesnet_iclr23",
@@ -617,7 +636,8 @@
     "metric_context": "Evaluated across five general time-series tasks (long/short forecasting, imputation, classification, anomaly detection), achieving 11.829 SMAPE on M4 and 0.416 MSE on Exchange with no trading backtest.",
     "evidence_page": "p.6-9 (Tables 2-5, Fig. 5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 2000
   },
   {
     "id": "bloomberggpt",
@@ -648,7 +668,8 @@
     "metric_context": "Evaluated on five external financial NLP tasks including sentiment, gold-headline price-direction classification, NER, and ConvFinQA (62.51 average score), with no trading or portfolio backtest.",
     "evidence_page": "p.20-21 (Table 8)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1200
   },
   {
     "id": "vectorbt",
@@ -679,7 +700,8 @@
     "metric_context": "Open-source Numba-accelerated vectorized quantitative backtesting and strategy parameter-sweep library with no accompanying academic paper or benchmark backtest.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "unit8_darts",
@@ -710,7 +732,8 @@
     "metric_context": "Open-source Python time-series forecasting library unifying classical and deep models with backtesting utilities, with no attached PDF or trading backtest in the archive.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "tsfresh_fresh_18",
@@ -741,7 +764,8 @@
     "metric_context": "Evaluated on 31 UCR time-series classification datasets and industrial sensor data for FDR-controlled feature extraction and linear runtime scaling, with no financial trading backtest.",
     "evidence_page": "p.14-17 (Figs. 3-5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1500
   },
   {
     "id": "tabpfn_iclr23",
@@ -772,7 +796,8 @@
     "metric_context": "Evaluated on 18 numerical OpenML-CC18 small tabular classification benchmarks, achieving 0.934 mean ROC AUC in 0.62 seconds on GPU with no financial or trading backtest.",
     "evidence_page": "p.8 (Table 1)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 900
   },
   {
     "id": "jesse_crypto",
@@ -803,7 +828,8 @@
     "metric_context": "Open-source Python algorithmic trading framework for cryptocurrency spot and futures markets with no accompanying academic paper or benchmark backtest.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "finrobot",
@@ -834,7 +860,8 @@
     "metric_context": "Architectural platform paper illustrating Financial Chain-of-Thought agents through qualitative NVDA and Kweichow Moutai case studies, with no quantitative benchmark table or trading backtest.",
     "evidence_page": "p.3-4, p.9, p.14-15",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "tensortrade_drl_crypto",
@@ -865,7 +892,8 @@
     "metric_context": "Open-source modular Python reinforcement learning trading environment for crypto and financial assets with no accompanying academic paper or benchmark backtest.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "amazon_chronos",
@@ -896,7 +924,8 @@
     "metric_context": "Evaluated across 42 datasets in in-domain and zero-shot probabilistic forecasting, achieving 0.564 in-domain and 0.645 zero-shot aggregated relative WQL (Chronos-T5-Large) with no trading backtest.",
     "evidence_page": "p.1, p.9-13, p.36-37 (Tables 7-10)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 400
   },
   {
     "id": "tft_forecasting_2021",
@@ -927,7 +956,8 @@
     "metric_context": "Evaluated on multi-horizon quantile forecasting across Electricity, Traffic, Retail, and 31 stock-index realized volatility series (0.039 P50 and 0.020 P90 quantile loss), with no trading backtest.",
     "evidence_page": "p.12-15 (Tables 1-2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 3500
   },
   {
     "id": "deeplob",
@@ -958,7 +988,8 @@
     "metric_context": "Evaluated on FI-2010 and LSE L2 order-book mid-price direction prediction (84.47% accuracy on FI-2010, 70.17% on LSE) plus a simple gross-profit mid-price simulation reporting t-scores without Sharpe or percentage returns.",
     "evidence_page": "p.2-3, p.7-9 (Tables I-IV, Figs. 7-8)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1000
   },
   {
     "id": "riskfolio_lib",
@@ -989,7 +1020,8 @@
     "metric_context": "Open-source Python quantitative portfolio optimization and risk-budgeting library with no accompanying academic paper or backtest results in the archive.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "elegantrl_framework",
@@ -1020,7 +1052,8 @@
     "metric_context": "Open-source cloud-native GPU-parallel deep reinforcement learning framework compatible with FinRL, with no accompanying academic paper or trading backtest in the archive.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "patchtst_iclr23",
@@ -1051,7 +1084,8 @@
     "metric_context": "Evaluated on eight standard multivariate long-term time-series forecasting benchmarks and self-supervised pretraining tasks using MSE and MAE, with no financial trading backtest.",
     "evidence_page": "p.6-7 (Tables 2-3)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1500
   },
   {
     "id": "pennylane_qml",
@@ -1082,7 +1116,8 @@
     "metric_context": "Software framework paper introducing automatic differentiation for hybrid quantum-classical computations, containing no financial datasets, benchmark tables, or trading backtest.",
     "evidence_page": "p.1-18 (Architecture & API)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1500
   },
   {
     "id": "time_llm_iclr24",
@@ -1113,7 +1148,8 @@
     "metric_context": "Evaluated on long-term, short-term (M4), few-shot, and zero-shot time-series forecasting benchmarks by reprogramming a frozen LLM, ranking first on 7 of 8 long-term datasets with no trading backtest.",
     "evidence_page": "p.6-7 (Tables 1-2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 600
   },
   {
     "id": "gu_kelly_xiu_rfs20",
@@ -1144,7 +1180,8 @@
     "metric_context": "Evaluated over a 30-year out-of-sample US equity panel (1987-2016), reporting 0.40% monthly stock-level R2_oos (NN3) and a 1.35 value-weighted (2.45 equal-weighted) long-short decile Sharpe ratio for NN4 before fees.",
     "evidence_page": "p.2, p.6, p.26-30 (Table 1), p.41-47 (Tables 5-8)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 4000
   },
   {
     "id": "tensorflow_quantum_google",
@@ -1175,7 +1212,8 @@
     "metric_context": "Software framework paper introducing TensorFlow Quantum with qsim quantum-circuit simulation benchmarks up to 30 qubits, containing no financial dataset or trading backtest.",
     "evidence_page": "p.14-15 (Sections 4-5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 750
   },
   {
     "id": "itransformer_iclr24",
@@ -1206,7 +1244,8 @@
     "metric_context": "Evaluated on multivariate time-series forecasting benchmarks including Exchange Rate FX (0.360 MSE, 0.403 MAE) and high-dimensional datasets, with no trading or portfolio backtest.",
     "evidence_page": "p.6-8 (Tables 1-3)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 800
   },
   {
     "id": "decision_transformer_neurips21",
@@ -1237,7 +1276,8 @@
     "metric_context": "Decision Transformer is evaluated on offline RL control benchmarks (Atari, D4RL Gym, Key-to-Door), achieving an average D4RL normalized score of 74.7 across locomotion tasks without financial backtesting.",
     "evidence_page": "p.7 (Tables 1-2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 3000
   },
   {
     "id": "irm_arjovsky_19",
@@ -1268,7 +1308,8 @@
     "metric_context": "Invariant Risk Minimization is evaluated on synthetic OOD generalization benchmarks such as Colored MNIST, improving unseen test environment accuracy to 66.9% compared with 17.1% for standard ERM.",
     "evidence_page": "pp.16-17 (Table 1, Fig. 4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 3500
   },
   {
     "id": "paradigm_artemis",
@@ -1299,7 +1340,8 @@
     "metric_context": "Artemis is an open-source Rust MEV and on-chain arbitrage bot framework (Collector-Strategy-Executor architecture) with no academic PDF backtest metrics in the catalog.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "salesforce_moirai",
@@ -1330,7 +1372,8 @@
     "metric_context": "Pre-trained on 27B observations in LOTSA, MOIRAI achieves competitive or superior zero-shot CRPS, MSIS, MSE, and MAE across multi-domain forecasting benchmarks compared with full-shot baselines.",
     "evidence_page": "pp.1, 7-8 (Tables 5-7)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 300
   },
   {
     "id": "model_x_knockoffs_jrssb18",
@@ -1361,7 +1404,8 @@
     "metric_context": "Model-X Knockoffs provide finite-sample false discovery rate (FDR) control in arbitrary nonlinear high-dimensional models and double the discoveries on Crohn's disease GWAS data while maintaining empirical FDR below 10%.",
     "evidence_page": "pp.1, 22-27 (Figs. 4-10)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 3000
   },
   {
     "id": "trademaster_neurips23",
@@ -1392,7 +1436,8 @@
     "metric_context": "The archived PDF is a comprehensive ACM survey of over 100 RL-based quantitative trading papers across macro and micro market tasks, presenting a taxonomy and open challenges rather than new experimental backtest metrics.",
     "evidence_page": "pp.1-3, 9, 18-21 (Survey)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 180
   },
   {
     "id": "icp_peters_jrssb16",
@@ -1423,7 +1468,8 @@
     "metric_context": "Invariant Causal Prediction (ICP) demonstrates controlled FWER at the 0.05 level across 100 simulated interventional settings and large-scale gene perturbation experiments.",
     "evidence_page": "pp.1, 28-30 (Figs. 4-5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1700
   },
   {
     "id": "fincon_neurips24",
@@ -1454,7 +1500,8 @@
     "metric_context": "Evaluated on daily multi-modal data (Oct 2022-Jun 2023), FinCon achieves a headline Portfolio 1 Sharpe Ratio of 3.269 (113.836% cumulative return, 16.163% MDD) and outperforms LLM and DRL baselines across all 8 single stocks including COIN (0.825 SR).",
     "evidence_page": "pp.7-10, 27, 30 (Tables 2-5, 7-8)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "timemixer_pp_iclr25",
@@ -1485,7 +1532,8 @@
     "metric_context": "TimeMixer++ achieves state-of-the-art forecasting errors across 30 benchmarks, including an average MSE of 0.357 (MAE 0.391) on Exchange rates and 7.3% MSE reduction on Electricity over iTransformer.",
     "evidence_page": "pp.6-10 (Tables 1-7)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "timemixer_iclr24",
@@ -1516,7 +1564,8 @@
     "metric_context": "TimeMixer outperforms 15 forecasting baselines with unified input length 96, reducing Weather MSE by 9.4% and Solar-Energy MSE by 24.7% relative to PatchTST alongside 11.723 SMAPE on M4.",
     "evidence_page": "pp.6-8 (Tables 2-5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 500
   },
   {
     "id": "intelligent_trading_bot_btc",
@@ -1547,7 +1596,8 @@
     "metric_context": "Intelligent Trading Bot is an open-source GitHub repository for rolling-window ML signal forecasting on Bitcoin/Binance markets with no verified PDF backtest figures in the catalog.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "neural_sde_torchsde_icml21",
@@ -1578,7 +1628,8 @@
     "metric_context": "Trained as continuous-time Wasserstein GANs on 14.6M GOOG LOBSTER datapoints downsampled to ~1-minute windows, Neural SDEs outperform CTFP and Latent ODEs on TSTR prediction loss (0.144) and signature MMD (1.92).",
     "evidence_page": "pp.7-8 (Tables 1-3)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 400
   },
   {
     "id": "pbo_cscv_bailey_jcf16",
@@ -1609,7 +1660,8 @@
     "metric_context": "The paper introduces CSCV to quantify the Probability of Backtest Overfitting (PBO), diagnosing 55% PBO on a random-walk strategy showing a 1.27 in-sample Sharpe Ratio versus 13% PBO when a true seasonal signal is present.",
     "evidence_page": "pp.2, 24-27 (Figs. 6-13)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1500
   },
   {
     "id": "finben_neurips24",
@@ -1640,7 +1692,8 @@
     "metric_context": "FinBen benchmarks 15 external LLMs across 36 financial datasets, finding GPT-4 achieves a 1.51 average Sharpe Ratio on the 10-stock FinTrade task while all LLMs struggle on numerical forecasting (near-random MCC).",
     "evidence_page": "pp.4-9, 20 (Tables 2-5, 9)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "orus_quantum_finance_19",
@@ -1671,7 +1724,8 @@
     "metric_context": "This review paper surveys quantum annealing, quantum machine learning, and Quantum Amplitude Estimation (QAE) for finance, highlighting quadratic Monte Carlo sample-complexity speedups without running new trading backtests.",
     "evidence_page": "pp.1-2, 6, 10",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 900
   },
   {
     "id": "cont_ofi_jfe14",
@@ -1702,7 +1756,8 @@
     "metric_context": "Across 50 US equities in April 2010 TAQ data, Order Flow Imbalance (OFI) explains 10-second mid-price changes with an average R^2 of 65% (versus 32% for trade imbalance) and a slope inversely proportional to market depth (R^2 = 74%).",
     "evidence_page": "pp.8-17 (Tables 1-4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1500
   },
   {
     "id": "dsr_bailey_ldp_jpm14",
@@ -1733,7 +1788,8 @@
     "metric_context": "The paper derives the Deflated Sharpe Ratio (DSR) to correct Sharpe estimates for multiple-testing selection bias and non-normal returns, illustrating how 88 trials inflate expected maximum Sharpe ratios.",
     "evidence_page": "pp.2, 8-11, 16-17 (Exhibits 1-2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1200
   },
   {
     "id": "alphagen_kdd23",
@@ -1764,7 +1820,8 @@
     "metric_context": "AlphaGen generates synergistic formulaic alpha pools on daily China A-shares (2020-2021 test), achieving 0.0725 IC / 0.0806 Rank IC on CSI 300 and 0.0438 IC / 0.0727 Rank IC on CSI 500.",
     "evidence_page": "pp.6-9 (Table 2, Fig. 5)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 120
   },
   {
     "id": "openfe_icml23",
@@ -1795,7 +1852,8 @@
     "metric_context": "OpenFE improves LightGBM and tabular neural networks across 40 of 49 OpenML CC18 datasets (+1.9% mean accuracy) and achieves a 0.936 private AUC on IEEE-CIS Fraud Detection (beating 99.3% of teams).",
     "evidence_page": "pp.1, 6-9 (Tables 3-7, Fig. 3)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 150
   },
   {
     "id": "jpmorgan_quantum_finance_23",
@@ -1826,7 +1884,8 @@
     "metric_context": "This JPMorgan Chase survey maps quantum stochastic modeling, combinatorial optimization, and QML algorithms to institutional finance use cases and hardware constraints without conducting new trading backtests.",
     "evidence_page": "pp.1-5, 17, 34",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 500
   },
   {
     "id": "spo_elmachtoub_grigas_22",
@@ -1857,7 +1916,8 @@
     "metric_context": "The SPO framework proves Fisher consistency for the convex SPO+ surrogate loss and shows lower normalized decision regret than two-stage MSE, L1, and random-forest baselines on synthetic shortest-path and Markowitz portfolio tasks.",
     "evidence_page": "pp.1, 26-30 (Figs. 4-5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1200
   },
   {
     "id": "trajectory_transformer_neurips21",
@@ -1888,7 +1948,8 @@
     "metric_context": "Trajectory Transformer models trajectories autoregressively and plans via beam search, achieving an average normalized return of 78.9 across 9 D4RL v2 locomotion benchmarks without financial market testing.",
     "evidence_page": "pp.6-9 (Table 1, Fig. 5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1600
   },
   {
     "id": "deep_hedging_buehler19",
@@ -1919,7 +1980,8 @@
     "metric_context": "Deep Hedging trains recurrent neural networks on 30-day daily-rebalanced Heston and Black-Scholes paths, lowering 99%-CVaR hedging price from 6.7446 to 5.5137 under 1% proportional transaction costs and recovering theoretical O(epsilon^(2/3)) price asymptotics.",
     "evidence_page": "pp.19-29 (Figs. 2-11)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1200
   },
   {
     "id": "finmem",
@@ -1950,7 +2012,8 @@
     "metric_context": "Tested on daily multi-modal equity data (Oct 2022-Apr 2023), FinMem achieves a headline 2.6789 Sharpe Ratio (61.78% cumulative return, 10.80% MDD) on TSLA and positive Sharpe Ratios across all five stocks including COIN (0.7170).",
     "evidence_page": "pp.13-19 (Tables 2-5)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 150
   },
   {
     "id": "rebentrost_qmc_pricing_18",
@@ -1981,7 +2044,8 @@
     "metric_context": "Using single-qubit phase estimation simulations for European call options, the quantum Monte Carlo pricer achieves an error-scaling exponent of zeta_Q = -0.982 versus -0.50 for classical Monte Carlo, confirming near-quadratic sample speedup.",
     "evidence_page": "pp.2, 9-10 (Figs. 3-4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 650
   },
   {
     "id": "master_aaai24",
@@ -2012,7 +2076,8 @@
     "metric_context": "Evaluated on daily CSI 300 and CSI 800 equities (Q3 2020-Q4 2022), MASTER achieves 27% and 28% Excess Annualized Return with Information Ratios of 2.4 and 2.3 (13% average ranking and 47% portfolio-metric gain over baselines).",
     "evidence_page": "pp.5-6 (Table 1)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "mcnally_btc_lstm18",
@@ -2043,7 +2108,8 @@
     "metric_context": "Evaluating daily Bitcoin Price Index direction on a 20% holdout of 2013-2016 data, the Bayesian-optimized LSTM achieves 52.78% classification accuracy and 6.87% RMSE versus 50.05% accuracy and 53.74% RMSE for ARIMA.",
     "evidence_page": "pp.5, 11, 16-18 (Table 1)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1100
   },
   {
     "id": "stamatopoulos_goldman_ibm_20",
@@ -2074,7 +2140,8 @@
     "metric_context": "Implemented on quantum simulators and the IBM Q Tokyo 20-qubit processor, the quantum amplitude estimation option pricer achieves O(M^-1) convergence and cuts average hardware pricing error from 62% to 21% via Richardson extrapolation.",
     "evidence_page": "pp.10-14 (Figs. 11, 16, Table 2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 600
   },
   {
     "id": "woerner_quantum_risk_19",
@@ -2105,7 +2172,8 @@
     "metric_context": "Evaluated on US Constant Maturity Treasury rates, quantum amplitude estimation approximates a two-asset portfolio's 95% VaR within 9% of the classical benchmark using m=5 evaluation qubits (32 samples) with O(M^-1) error scaling.",
     "evidence_page": "pp.1, 7-8, 10 (Table I, Fig. 9)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 600
   },
   {
     "id": "qgan_distributions_ibm19",
@@ -2136,7 +2204,8 @@
     "metric_context": "Trained on the IBM Q Boeblingen processor, qGAN learns a log-normal asset distribution in O(poly(n)) gates (D_KS = 0.0224) and enables QAE European option pricing ($1.1391 +/- 0.0710 vs $1.0602 analytic) using 4x fewer samples than Monte Carlo.",
     "evidence_page": "pp.1, 7-9 (Tables III-IV)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 600
   },
   {
     "id": "finagent_kdd24",
@@ -2167,7 +2236,8 @@
     "metric_context": "Across six daily multi-modal datasets (Jun 2023-Jan 2024), FinAgent achieves a 1.18 Sharpe Ratio (43.08% ARR, 12.72% MDD) on ETHUSD--rising to 1.40 SR (54.80% ARR) without stock-specific tools--and up to 2.01 SR (92.27% ARR) on TSLA.",
     "evidence_page": "pp.3, 7-9, 13 (Tables 4-5, 7)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 120
   },
   {
     "id": "mugel_quantum_portfolio_prr22",
@@ -2198,7 +2268,8 @@
     "metric_context": "On an 8-year daily 52-asset dataset rebalanced monthly, Tensor Networks and D-Wave Hybrid scale to 1,272-qubit XXL trajectories (53 months) where Gekko fails, achieving 15.83 and 12.16 multi-period Sharpe Ratios (39.7% and 67.6% net profits).",
     "evidence_page": "pp.1, 3, 7-10 (Tables I-V)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 15.83
+    "net_sharpe_after_fees": 15.83,
+    "citations_num": 250
   },
   {
     "id": "earnhft_aaai24",
@@ -2229,7 +2300,8 @@
     "metric_context": "Evaluated on 1-second L2 LOB data across four Binance crypto pairs (9-day out-of-sample windows), EarnHFT achieves a 1.22 Annual Sharpe Ratio (0.72% total return, 3.07% MDD) on BTC/USDT at 2 bps fees and up to 2.92 / 9.77 ASR on ETH/USDT and GALA/USDT.",
     "evidence_page": "pp.5-6, 10, 12 (Tables 1-2, App. D.3)",
     "headline_fee_status": "Net of Low Fees (<5 bps)",
-    "net_sharpe_after_fees": 1.22
+    "net_sharpe_after_fees": 1.22,
+    "citations_num": 0
   },
   {
     "id": "gtrxl_icml20",
@@ -2260,7 +2332,8 @@
     "metric_context": "GTrXL (GRU gating with identity map reordering) stabilizes Transformer RL training with 0% divergence on Memory Maze and reaches a 117.6 human-normalized score on DMLab-30 versus 99.3 for an LSTM baseline.",
     "evidence_page": "pp.6-8 (Tables 1-3)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 950
   },
   {
     "id": "sirignano_cont_universal_qf19",
@@ -2291,7 +2364,8 @@
     "metric_context": "Trained across ~1,000 NASDAQ stocks on LOBSTER event-level order books (2014-2017), the universal LSTM model beats stock-specific linear models by ~10% accuracy and outperforms asset-specific deep nets on 25/25 out-of-sample unseen stocks (+1.45%).",
     "evidence_page": "pp.4-5, 9-16 (Tables 1-2, Figs. 4-12)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 600
   },
   {
     "id": "shah_zhang_mit_btc14",
@@ -2322,7 +2396,8 @@
     "metric_context": "Evaluated causally on 10-second resampled OkCoin BTC order-book feeds (May-June 2014) under zero trading fees, Bayesian regression generates an ~89% 50-day return (3,362 yuan profit across 2,872 trades) and a 4.10 Sharpe Ratio.",
     "evidence_page": "pp.3-5 (Eq. 10, Fig. 3)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 550
   },
   {
     "id": "deep_learning_volatility_horvath21",
@@ -2353,7 +2428,8 @@
     "metric_context": "Trained on 68,000 synthetic implied volatility surfaces, the neural network pricer achieves a 9,000-16,000x speedup over Monte Carlo (30.9 us per surface) with <0.5% average relative error and <0.2% SPX historical calibration discrepancy (2010-2019).",
     "evidence_page": "pp.18-26 (Table 2, Figs. 6-13)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 550
   },
   {
     "id": "pyepo_mpc24",
@@ -2384,7 +2460,8 @@
     "metric_context": "PyEPO benchmarks SPO+, PFYL, DBB, and DPO across shortest-path, knapsack, and TSP tasks, showing end-to-end training outperforms two-stage Auto-Sklearn on decision regret and linear relaxations accelerate solver training.",
     "evidence_page": "pp.1, 30-36 (Figs. 9-15)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "garleanu_pedersen_dynamic_trading_13",
@@ -2415,7 +2492,8 @@
     "metric_context": "Tested on 15 daily commodity futures (1996-2009) with explicit quadratic transaction costs, the closed-form optimal dynamic strategy achieves a 0.54 net Sharpe Ratio (0.45 at 2x costs) versus 0.44 (0.33) for static optimization and -18 (-22) for cost-unaware trading.",
     "evidence_page": "pp.24-26, 40 (Table 1, Figs. 3-4)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 0.54
+    "net_sharpe_after_fees": 0.54,
+    "citations_num": 1600
   },
   {
     "id": "bocpd_adams_mackay_07",
@@ -2446,7 +2524,8 @@
     "metric_context": "Evaluates the online run-length posterior on daily DJIA returns (1972-1975) alongside well-log (4,050 obs) and coal-mining disaster datasets, demonstrating O(1)-per-step volatility regime detection without trading backtests.",
     "evidence_page": "pp.4-5 (Sec. 2.4, Sec. 3.1-3.3, Fig. 3)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 2500
   },
   {
     "id": "qlstm_chen_20",
@@ -2477,7 +2556,8 @@
     "metric_context": "Benchmarks a variational quantum LSTM against classical LSTM across five synthetic physical and mathematical time series, reporting lower Epoch-15 test MSE across all tasks with no financial market evaluation.",
     "evidence_page": "pp.4-7 (Tables I-V)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 350
   },
   {
     "id": "gatheral_rough_volatility_18",
@@ -2508,7 +2588,8 @@
     "metric_context": "Shows empirical log-volatility exhibits rough fractional scaling (H ~ 0.06-0.20) across 21 indices and futures, and demonstrates that the one-parameter RFSV predictor consistently lowers multi-horizon MSE ratios versus AR and HAR.",
     "evidence_page": "pp.7-8, pp.27-28 (Tables 5.1-5.2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 1400
   },
   {
     "id": "cryptotrade_emnlp24",
@@ -2539,7 +2620,8 @@
     "metric_context": "Evaluates a reflective LLM multi-agent trader on BTC, ETH, and SOL across three 2023 market regimes, reporting non-annualized daily Sharpe ratios up to 0.23 on BTC Bull (26.35% return) and 0.17 on ETH Bull (25.72% return).",
     "evidence_page": "pp.3-6 (Sec. 2.3, Sec. 3.1, Tables 1-5)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "momentum_transformer_21",
@@ -2570,7 +2652,8 @@
     "metric_context": "Evaluates a Temporal Fusion Transformer augmented with online changepoint detection on 50 futures contracts (1995-2020), achieving a 2.62 gross Sharpe ratio before costs while showing overall net Sharpe drops to -0.35 at 3 bps.",
     "evidence_page": "pp.7-12 (Exhibits 3, 4, 10)",
     "headline_fee_status": "Gross Headline (0 bps) — Drops to SR 0.44 @ 2 bps / -0.35 @ 3 bps",
-    "net_sharpe_after_fees": 0.44
+    "net_sharpe_after_fees": 0.44,
+    "citations_num": 180
   },
   {
     "id": "alessandretti_crypto_ml18",
@@ -2601,7 +2684,8 @@
     "metric_context": "Tests rolling XGBoost and LSTM cross-sectional altcoin portfolios priced in BTC (2016-2018), using rolling Sharpe only as a selection objective and reporting idealized 0%-fee BTC wealth multiples plus positive net geometric mean growth up to 1% fees for LSTM.",
     "evidence_page": "pp.6-7, p.20 (Table A1)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 500
   },
   {
     "id": "macrohft_kdd24",
@@ -2632,7 +2716,8 @@
     "metric_context": "Evaluates a memory-augmented hierarchical DDQN agent on 1-minute crypto markets under a 2 bps commission fee, reporting 0.61 annualized Sharpe and 3.03% total return on BTC/USDT and up to 3.89 Sharpe on ETH/USDT.",
     "evidence_page": "pp.6-8 (Tables 1-3, Sec. 5.4)",
     "headline_fee_status": "Net of Low Fees (<5 bps)",
-    "net_sharpe_after_fees": 0.61
+    "net_sharpe_after_fees": 0.61,
+    "citations_num": 0
   },
   {
     "id": "quantum_deep_hedging_23",
@@ -2663,7 +2748,8 @@
     "metric_context": "Implements compound/orthogonal quantum neural networks for deep hedging of European options on trapped-ion hardware and emulators, matching classical entropic utility with ~50% fewer trainable parameters under proportional transaction costs.",
     "evidence_page": "pp.30-36 (Tables 1-6)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 85
   },
   {
     "id": "glattfelder_dc_scaling_laws_11",
@@ -2694,7 +2780,8 @@
     "metric_context": "Establishes 12 event-time directional-change and overshoot scaling laws across 5 years of tick-by-tick FX quotes across 13 currency pairs without a full portfolio backtest.",
     "evidence_page": "pp.1-3, Table A20 (Appendix)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 400
   },
   {
     "id": "hawkes_finance_bacry_mml15",
@@ -2725,7 +2812,8 @@
     "metric_context": "Reviews univariate and multivariate Hawkes process theory, non-parametric estimation, and empirical branching-ratio microstructure results without proposing or backtesting a trading strategy.",
     "evidence_page": "pp.1-2, Appendix A (pp.31-35)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 800
   },
   {
     "id": "boyd_multiperiod_convex_trading_17",
@@ -2756,7 +2844,8 @@
     "metric_context": "Formulates single-period and multi-period convex portfolio optimization with transaction, impact, and holding costs, illustrating Pareto risk-return trade-offs on S&P 500 data using synthetic noisy-oracle return forecasts.",
     "evidence_page": "pp.65-72 (Sec. 7.1-7.2, Table 7.2)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 400
   },
   {
     "id": "donier_bonart_btc_metaorder_15",
@@ -2787,7 +2876,8 @@
     "metric_context": "Reconstructs over one million Bitcoin metaorders from MtGox trade data (2011-2013), confirming that the square-root market impact law and post-trade power-law decay hold despite 60 bps exchange fees.",
     "evidence_page": "pp.1-4, pp.7-9",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 200
   },
   {
     "id": "mann_kutz_dmd_trading_16",
@@ -2818,7 +2908,8 @@
     "metric_context": "Applies Dynamic Mode Decomposition (xDMD) to daily US equity sector baskets, reporting up to 21.48% annualized return over 10 years in Home Construction under a fixed $8-per-trade fee without Sharpe or drawdown metrics.",
     "evidence_page": "p.9, pp.13-15 (Fig. 4.4-4.7)",
     "headline_fee_status": "Low / Optimistic Fees (<5 bps)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 200
   },
   {
     "id": "risk_constrained_kelly_busseti_boyd_16",
@@ -2849,7 +2940,8 @@
     "metric_context": "Develops a convex risk-constrained Kelly formulation bounded by a drawdown-probability constraint, reducing Prob(W_min < 0.7) from 39.7%-56.9% to 7.3%-8.0% across 10,000 synthetic trajectories.",
     "evidence_page": "pp.14-18 (Tables 1-4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 150
   },
   {
     "id": "critical_reflexivity_hardiman_bouchaud_13",
@@ -2880,7 +2972,8 @@
     "metric_context": "Calibrates a power-law Hawkes kernel to 14 years of millisecond E-Mini S&P futures price changes, finding near-critical endogeneity (branching ratio n ~ 1) throughout 1998-2011.",
     "evidence_page": "pp.1-4",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 400
   },
   {
     "id": "schmeling_crypto_carry_bis23",
@@ -2911,7 +3004,8 @@
     "metric_context": "Catalog metadata (without a local PDF) summarizes that cryptocurrency carry is substantially larger and more volatile than traditional asset carry and signals heightened subsequent drawdown and crash risk.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 100
   },
   {
     "id": "msgnet_aaai24",
@@ -2942,7 +3036,8 @@
     "metric_context": "Evaluates a frequency-domain multi-scale graph neural network across eight multivariate forecasting datasets (including daily FX Exchange-Rate), achieving the top average MSE rank of 1.813 across horizons.",
     "evidence_page": "pp.5-6 (Tables 1-2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "q_transformer_corl23",
@@ -2973,7 +3068,8 @@
     "metric_context": "Introduces autoregressive per-dimension Q-value tokenization for Transformer offline RL, achieving 56% average real-world robotic manipulation success (up to 88% at scale) with no financial experiments.",
     "evidence_page": "pp.6-8 (Sec. 5.1-5.2, Sec. 6)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 250
   },
   {
     "id": "gidea_tda_crypto_20",
@@ -3004,7 +3100,8 @@
     "metric_context": "Applies persistent homology L1-norms and k-means clustering to daily BTC, ETH, LTC, and XRP returns (2016-2018), qualitatively detecting pre-crash topological shifts ahead of the early-2018 sell-off.",
     "evidence_page": "pp.7-12 (Sec. 3-4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 250
   },
   {
     "id": "deep_optimal_stopping_becker_jmlr19",
@@ -3035,7 +3132,8 @@
     "metric_context": "Learns neural stopping rules directly for high-dimensional optimal stopping up to 500 dimensions, delivering tight primal-dual pricing confidence intervals for Bermudan max-call options and non-Markovian fBM contracts.",
     "evidence_page": "pp.16-23 (Tables 1-5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 400
   },
   {
     "id": "leung_li_optimal_mr_siam15",
@@ -3066,7 +3164,8 @@
     "metric_context": "Derives closed-form optimal entry, exit, and stop-loss boundaries for an Ornstein-Uhlenbeck spread under linear transaction costs, calibrating the process to 200 days of GLD-GDX and GLD-SLV prices.",
     "evidence_page": "pp.4-6, pp.12-16 (Table 1)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 250
   },
   {
     "id": "martin_schoneborn_mr_costs_11",
@@ -3097,7 +3196,8 @@
     "metric_context": "Solves optimal mean-reversion trading under linear transaction costs via asymptotic expansion, showing that optimal no-trade buffers scale as O(epsilon^(1/3)) while transaction-cost drag scales as O(epsilon^(2/3)).",
     "evidence_page": "pp.9-12 (Fig. 2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 100
   },
   {
     "id": "futter_horvath_signature_trading_23",
@@ -3128,7 +3228,8 @@
     "metric_context": "Extends mean-variance portfolio optimization into lead-lag path signature space with closed-form solutions, demonstrating higher visual efficient frontiers on DBC/BND/VTI ETFs and ~89%-98% R^2 approximation of MACD momentum.",
     "evidence_page": "pp.20-29 (Figs. 8-16)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 60
   },
   {
     "id": "shu_mulvey_jump_model_24",
@@ -3159,7 +3260,8 @@
     "metric_context": "Applies discrete statistical jump models with 1-day execution lag and 10 bps one-way costs across 1990-2023 equity indices, lifting S&P 500 Sharpe from 0.48 (buy-and-hold) to 0.68 while halving maximum drawdown from 55.2% to 26.6%.",
     "evidence_page": "p.15, p.17 (Tables 4, 6)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 0.68
+    "net_sharpe_after_fees": 0.68,
+    "citations_num": 0
   },
   {
     "id": "abi_jaber_neuman_propagator_22",
@@ -3190,7 +3292,8 @@
     "metric_context": "Derives Fredholm-resolvent closed-form optimal liquidation controls for general Volterra transient impact propagators with predictive alpha signals, verified via Nystrom numerical discretization.",
     "evidence_page": "pp.18-20 (Sec. 5.2)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 60
   },
   {
     "id": "bennett_cucuringu_lead_lag_22",
@@ -3221,7 +3324,8 @@
     "metric_context": "Constructs an out-of-sample cross-sectional lead-lag strategy over 434 NYSE stocks (CRSP, 2000-2019) via Hermitian matrix clustering, generating an annualized Sharpe ratio of 0.62 (2.4 bps/day at 10% target vol) before transaction costs.",
     "evidence_page": "pp.20-21 (Sec. 6.2, Fig. 15)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 80
   },
   {
     "id": "autoalpha_kdd20",
@@ -3252,7 +3356,8 @@
     "metric_context": "Evolves hierarchical formulaic alphas on CSI 800 A-shares (2017-2019 OOS) net of 30 bps transaction costs, achieving 90.0% annualized return and 3.39 Sharpe at 1-day holding (28.0% return and 1.20 Sharpe at 5-day holding).",
     "evidence_page": "pp.5-6 (Tables 2-3)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 3.39
+    "net_sharpe_after_fees": 3.39,
+    "citations_num": 180
   },
   {
     "id": "deep_momentum_networks_19",
@@ -3283,7 +3388,8 @@
     "metric_context": "Trains LSTM, WaveNet, and MLP deep momentum networks across 88 futures contracts (1995-2015 OOS), posting 2.907 gross Sharpe (15% vol-scaled) and 0.912 net Sharpe under 10 bps transaction costs with turnover regularization.",
     "evidence_page": "pp.7-13 (Exhibits 2, 3, 8)",
     "headline_fee_status": "Gross Headline (0 bps) — Also Tests 10 bps Net (SR 0.91)",
-    "net_sharpe_after_fees": 0.91
+    "net_sharpe_after_fees": 0.91,
+    "citations_num": 400
   },
   {
     "id": "fundamentals_perpetual_futures_he_22",
@@ -3314,7 +3420,8 @@
     "metric_context": "Derives no-arbitrage random-maturity pricing for crypto perpetuals and tests a threshold carry arbitrage across five Binance pairs (2020-2024), achieving a 3.27 annualized Sharpe ratio (12.55% return, 2.63% MDD) on BTC at the high fee tier plus effective spreads.",
     "evidence_page": "pp.42-45 (Table 9)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 3.27
+    "net_sharpe_after_fees": 3.27,
+    "citations_num": 100
   },
   {
     "id": "online_dt_icml22",
@@ -3345,7 +3452,8 @@
     "metric_context": "Combines offline sequence pretraining with max-entropy online fine-tuning on D4RL robotics benchmarks, achieving a 905.75 aggregate normalized score and ~9x larger online gains than IQL without financial experiments.",
     "evidence_page": "pp.7-8 (Table 5.1)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 450
   },
   {
     "id": "bayer_optimal_stopping_signatures_21",
@@ -3376,7 +3484,8 @@
     "metric_context": "Approximates optimal stopping policies for non-Markovian path-dependent processes using randomized linear functionals on rough-path signatures, pricing fBM and non-Markovian energy American puts.",
     "evidence_page": "pp.28-30 (Tables 1-3)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 80
   },
   {
     "id": "cpd_slow_mom_fast_rev_wood_jfds22",
@@ -3407,7 +3516,8 @@
     "metric_context": "Integrates Gaussian-process changepoint detection into an LSTM across 50 futures contracts (1995-2020), reaching a 2.16 gross Sharpe (31.52% vol-scaled return, 9.88% MDD) while remaining ahead of classical rules up to 2 bps costs.",
     "evidence_page": "p.8, p.14 (Exhibits 3, 4, 8)",
     "headline_fee_status": "Gross Headline (0 bps) — Appendix Sensitivity Tests",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "lehalle_neuman_signals_optimal_19",
@@ -3438,7 +3548,8 @@
     "metric_context": "Derives closed-form optimal execution controls incorporating Markovian alpha signals and transient price impact, empirically validating order-book imbalance as an Ornstein-Uhlenbeck predictor on 13 NASDAQ OMX stocks.",
     "evidence_page": "pp.21-26 (Tables 2-4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 200
   },
   {
     "id": "du_toit_peskir_ultimate_max_09",
@@ -3469,7 +3580,8 @@
     "metric_context": "Derives exact optimal stopping boundaries for selling a drifted geometric Brownian motion closest to its ultimate horizon maximum, proving threshold-free bang-bang or curved free-boundary policies with no empirical backtest.",
     "evidence_page": "pp.1-2 (Abstract & Sec. 1)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 200
   },
   {
     "id": "kim_hansen_quarter_hour_crypto_26",
@@ -3500,7 +3612,8 @@
     "metric_context": "Uncovers clock-aligned 15-minute periodicity across six Binance perpetuals (2021-2024), achieving 3.367% mean out-of-sample 10-second R^2 (0.6011 AUC) while noting predictable magnitudes (~0.5 bps) sit below exchange fees.",
     "evidence_page": "pp.31, 40, 68-72 (Tables 3, A.11, A.14)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "bysik_slepaczuk_btc_hourly_tc_26",
@@ -3531,7 +3644,8 @@
     "metric_context": "Evaluates XGBoost, LSTM, and iTransformer on 70,128 hourly BTC/USDT bars across 27 walk-forward folds under 10 bps costs, showing cost-aware trade filtering turns flagship LO XGBoost from -64.00% ARC (-1.25 Sharpe) to 65.40% ARC and 1.09 Sharpe.",
     "evidence_page": "pp.16-30 (Tables 4-18, D.31)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 1.09
+    "net_sharpe_after_fees": 1.09,
+    "citations_num": 0
   },
   {
     "id": "robust_bocpd_altamirano_icml23",
@@ -3562,7 +3676,8 @@
     "metric_context": "Derives conjugate diffusion score-matching updates for online changepoint detection, cutting false alarms on contaminated streams (PPV 0.907 vs 0.600) and avoiding spurious DJIA flash-crash detections while capturing the Nov 2022 FTX/BTC crash.",
     "evidence_page": "pp.1-8, p.20 (Table 1, Table 3, Figs. 1, 4, 6)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "passerini_vazquez_alpha_optimal_15",
@@ -3593,7 +3708,8 @@
     "metric_context": "Derives approximate closed-form no-trade and limit/market-order zones for finite-horizon HJB alpha tracking, increasing simulated Monte Carlo Sharpe from 1.88 (daily target with costs) to 2.33 (market orders) and 2.42 (with limit orders).",
     "evidence_page": "pp.11-17 (Figs. 3, 5)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 2.42
+    "net_sharpe_after_fees": 2.42,
+    "citations_num": 0
   },
   {
     "id": "perpetual_futures_pricing_ackerer_mf24",
@@ -3624,7 +3740,8 @@
     "metric_context": "Establishes general discrete- and continuous-time no-arbitrage pricing formulas for linear, inverse, and quanto perpetual futures plus Black-Scholes everlasting options, without backtesting a trading strategy.",
     "evidence_page": "pp.3-4, pp.12, 27-29 (Fig. 1, Corollary 1, Prop. 6)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "qiskit_finance_ibm",
@@ -3655,7 +3772,8 @@
     "metric_context": "Qiskit Finance is an open-source IBM software toolkit with no attached academic PDF or empirical trading benchmark in the catalog.",
     "evidence_page": "Repo / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "chen_dynamic_grid_crypto_25",
@@ -3686,7 +3804,8 @@
     "metric_context": "Using 1-minute BTC and ETH data from January 2021 to July 2024 with an 8 bps transaction fee, Dynamic Grid Trading reaches 60%-70% IRR and reduces ETH maximum drawdown from ~80% to ~50%.",
     "evidence_page": "pp.2-6 (Section 3.2, Section 4.1, Figs. 3-7)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "tra_kdd21",
@@ -3717,7 +3836,8 @@
     "metric_context": "On CSI 800 daily equity data (2018-2020), adding Temporal Routing Adaptor to a Transformer backbone achieves a 1.133 Sharpe ratio, 16.1% annualized return, and 23.1% maximum drawdown.",
     "evidence_page": "p.6, p.8 (Table 1), p.10 (Appendix A)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 150
   },
   {
     "id": "morbelli_signature_statarb_26",
@@ -3748,7 +3868,8 @@
     "metric_context": "In 5,000 synthetic OU-spread paths and a 2-month Shell-BP historical window after a 0.5 bps spread cost, the N=2 signature execution policy achieves ~9 bps return on turnover versus 6 bps and 2 bps for the z-score threshold rule.",
     "evidence_page": "pp.9-11 (Sections 3.3-3.4, Figs. 1-2)",
     "headline_fee_status": "Low / Optimistic Fees (<5 bps)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "kim_park_perpetual_funding_bsde_25",
@@ -3779,7 +3900,8 @@
     "metric_context": "This purely theoretical mathematical finance paper derives replicating portfolios and existence/uniqueness theorems for path-dependent funding rate BSDEs without empirical or simulated trading benchmarks.",
     "evidence_page": "pp.1-3, pp.34-36",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "explainable_crypto_microstructure_26",
@@ -3810,7 +3932,8 @@
     "metric_context": "Evaluated on 1-second Binance perpetual LOB data across 2022-2025, CatBoost-GMADL delivers 13% annualized taker return (IR* 0.25, MDD 29%) and 293% maker return (IR* 5.47, MDD 38%) on BTC, though t-tests against buy-and-hold are significant only for ETC, ENJ, and ROSE taker strategies.",
     "evidence_page": "pp.7-8, pp.14-17 (Tables 1-4)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "liquidation_cascade_criticality_seuma_26",
@@ -3841,7 +3964,8 @@
     "metric_context": "Studying seven BTC perpetual liquidation cascades (2022-2025), the author finds single-variable critical slowing down is event-heterogeneous while pre-cascade taker order-flow variance compression is the sole placebo-verified regularity (Fisher p ≈ 5e-6).",
     "evidence_page": "pp.3-5, pp.8-11 (Fig. 6-7)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "liquidation_cascade_engine_seuma_26",
@@ -3872,7 +3996,8 @@
     "metric_context": "Direct measurement of Hyperliquid's on-chain fill log during the October 2025 crash shows a deeply subcritical branching ratio (λ_struct <= 0.195) with 63% of forced selling absorbed off-book and discontinuous first-order correlation jumps across seven cascades.",
     "evidence_page": "pp.3-5, pp.9-11 (Tables 1-2, Table 4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "alpha_gpt_23",
@@ -3903,7 +4028,8 @@
     "metric_context": "In a concluded high-frequency alpha competition protocol, Alpha-GPT achieves a 5.47 Sharpe ratio, 14% return, and 2.36% maximum drawdown in one day, while ranking Top-10 worldwide in the 2024 WorldQuant IQC Stage 2.",
     "evidence_page": "pp.5-7 (Tables 2-5)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 120
   },
   {
     "id": "optimal_liquidation_perpetuals_donnelly_26",
@@ -3934,7 +4060,8 @@
     "metric_context": "This stochastic control study derives closed-form and second-order asymptotic optimal liquidation speeds for perpetual contracts with nonlinear payoffs, validated via synthetic parameter simulations.",
     "evidence_page": "pp.13-17 (Theorems 7-8, Figs. 4-5)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "stockformer_ijcai23",
@@ -3965,7 +4092,8 @@
     "metric_context": "Prioritizing the 27-asset cryptocurrency benchmark, StockFormer achieves a 0.75 Sharpe ratio and 24.0% cumulative portfolio return (versus 0.55 Sharpe and 10.0% for FinRL-SAC), alongside 1.73 and 1.39 Sharpe ratios on CSI-300 and NASDAQ-100.",
     "evidence_page": "pp.5-7 (Tables 2-3)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 60
   },
   {
     "id": "alphaagent_kdd25",
@@ -3996,7 +4124,8 @@
     "metric_context": "Over 2021-2024 Qlib top-50 backtests with explicit trading fees, AlphaAgent achieves 11.00% annualized excess return (IR 1.488, MDD 9.36%) on CSI 500 and 8.74% (IR 1.0545, MDD 9.10%) on S&P 500.",
     "evidence_page": "pp.6-9 (Tables 1-2, Fig. 7)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "deep_smoothing_ivs_neurips20",
@@ -4027,7 +4156,8 @@
     "metric_context": "Using an SSVI prior with soft static-arbitrage penalties (λ=10) on S&P 500 options across 2008 and 2018 regimes, the neural smoother achieves 0.5%-3.3% median interpolation test RMSE and 0.0% median arbitrage violations.",
     "evidence_page": "pp.6-8 (Table 1), p.27 (Table 4)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 130
   },
   {
     "id": "qrc_realized_volatility_prr25",
@@ -4058,7 +4188,8 @@
     "metric_context": "Evaluated over 245 rolling out-of-sample months (1997-2017) on S&P 500 log realized volatility, the 10-qubit ensemble quantum reservoir QR2 achieves the best 1-step MSE (0.103) and QLIKE (1.4004) with MCS p=1.0000.",
     "evidence_page": "pp.9-16 (Table II)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "cryptomas_multiagent",
@@ -4089,7 +4220,8 @@
     "metric_context": "Over a leakage-free 52-week 2025 backtest across 15 major L1 cryptocurrencies with 10 bps per-side fees, Hierarchical (Skill) with GPT-4o delivers +133.52% cumulative return, a +1.502 Sharpe ratio, and 39.33% maximum drawdown.",
     "evidence_page": "pp.5-8 (Tables I-II)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 1.502
+    "net_sharpe_after_fees": 1.502,
+    "citations_num": 0
   },
   {
     "id": "briola_hft_drl_lob21",
@@ -4120,7 +4252,8 @@
     "metric_context": "Tested on 20 days of June 2019 INTC 10-level LOBSTER ticks while crossing the bid-ask spread on 1-unit trades, the PPO ensemble generates positive net P&L across all state definitions, though exact percentage returns, Sharpe, and drawdown are not tabulated.",
     "evidence_page": "pp.4-8 (Figs. 2-4)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 130
   },
   {
     "id": "alphaforge_aaai25",
@@ -4151,7 +4284,8 @@
     "metric_context": "AlphaForge achieves 4.40% IC / 5.89% RankIC on CSI 300 and 2.84% IC / 5.57% RankIC on CSI 500, and reports +21.68% excess return over CSI 500 in an approximately 9-month live 3M RMB portfolio.",
     "evidence_page": "pp.5-7 (Table 1, Fig. 3)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "gamma_vega_drl_hedging_hull23",
@@ -4182,7 +4316,8 @@
     "metric_context": "Evaluated over 5,000 simulated 30-day option-book paths under 0.5%-2.0% option transaction costs, D4PG distributional RL lowers Mean-Std, VaR95, and CVaR95 hedging losses relative to delta, delta-gamma, and delta-vega benchmarks.",
     "evidence_page": "pp.13-18 (Tables 1-3)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 80
   },
   {
     "id": "butler_kwon_mv_dfl_23",
@@ -4213,7 +4348,8 @@
     "metric_context": "In a 2000-2020 walk-forward backtest across 24 commodity futures gross of trading costs, analytical IPO raises unconstrained univariate MVO Sharpe ratio from 0.3735 (OLS) to 0.7593 and annualized return from 6.44% to 10.26%.",
     "evidence_page": "pp.20-25 (Tables 5-6), pp.37-38 (Tables 8-10)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "factorgcl_aaai25",
@@ -4244,7 +4380,8 @@
     "metric_context": "Over 2020-2023 China A-share Top-30 simulations with a 0.3% transaction cost, FactorGCL achieves 16.9% annualized excess return (IR 4.208, RoMaD 2.978) on CSI 300 and 8.7% (IR 2.092) on CSI 500.",
     "evidence_page": "pp.6-7 (Tables 1 and 3)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "qnn_tensor_stock_returns_23",
@@ -4275,7 +4412,8 @@
     "metric_context": "In a 10-year monthly TOPIX500 backtest (2011-2021) without transaction costs, the quantum-inspired Tensor Network generates 3.71% annualized excess return (IR 0.69) while QCL delivers 1.35% (IR 0.22), outperforming classical baselines after 2016.",
     "evidence_page": "pp.9-15 (Table 2, Table A1)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "quantum_harmonic_stock_meng14",
@@ -4306,7 +4444,8 @@
     "metric_context": "This econophysics study models ±10% price-limited stock dynamics via a spatial-periodic quantum harmonic oscillator and qualitatively explains volatility-volume patterns in 2013 Shanghai Stock Exchange data without trading backtests.",
     "evidence_page": "pp.4-7 (Section 4, Fig. 3)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "volgan_ivs_cont24",
@@ -4337,7 +4476,8 @@
     "metric_context": "Vuletić & Cont (arXiv:2203.01664, Applied Mathematical Finance) train Conditional GANs with static arbitrage penalties to simulate joint SPX/IVS dynamics and data-driven option hedging.",
     "evidence_page": "arXiv:2203.01664 / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 60
   },
   {
     "id": "tensor_neural_networks_pricing_24",
@@ -4368,7 +4508,8 @@
     "metric_context": "On synthetic Heston European and 5D/10D Bermudan max-call option pricing PDEs, Tensor Neural Networks converge up to 12x faster on GPU than parameter-matched dense networks while matching or lowering variance.",
     "evidence_page": "pp.6-9 (Figs. 2-8)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "tlob_dual_attention_25",
@@ -4399,7 +4540,8 @@
     "metric_context": "Evaluated on 250ms/100ms BTCUSDT perpetual LOB snapshots, NASDAQ volume-sampled ticks, and FI-2010, TLOB achieves state-of-the-art F1-scores across all four BTC horizons (74.7% at h=10 down to 41.49% at h=100).",
     "evidence_page": "pp.5-7 (Tables 3-9)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "qlstm_qa3c_trading_25",
@@ -4430,7 +4572,8 @@
     "metric_context": "Evaluated on daily USD/TWD data over 2020-2025 without transaction costs, the 244-parameter QLSTM-QA3C agent achieves an 11.87% cumulative return and 0.92% maximum drawdown across 231 trades (56.71% win rate).",
     "evidence_page": "pp.1-6 (Tables II, IV, V)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "alpha_jungle_mcts_25",
@@ -4461,7 +4604,8 @@
     "metric_context": "Across 2021-2024 Qlib top-k/drop-n backtests with 15 bps per-trade transaction costs, the MCTS+FSA LLM alpha miner achieves 11.07%-12.34% annualized excess return (IR 1.18-1.27) in main ablations and up to 16.96% AER (IR 1.5695) on CSI 1000.",
     "evidence_page": "pp.5-7 (Table 1, Fig. 6), pp.17-19 (Appendix G-H, Tables 3-4)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "quantum_defi_amm_crypto_25",
@@ -4492,7 +4636,8 @@
     "metric_context": "Comparing 10 models on daily 2024 BTCUSDC, ETHUSDC, and USDCUSDT rebalancing signals without explicit swap fees, the hybrid QASA Sequence model reaches 13.99% return, a 1.76 Sharpe ratio, and 10.10% maximum drawdown.",
     "evidence_page": "pp.2-8 (Tables II-VI), p.14 (Tables IX-X)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "btc_whale_synthesizer_22",
@@ -4523,7 +4668,8 @@
     "metric_context": "On 314 out-of-sample days of daily BTC data (Nov 2020-Sep 2021) with 10 bps trading fees, the best volatility-spike forecaster Synthesizer (FD) achieves a 1.56 Sharpe ratio (9.60% PnL, 2.64% MDD) under volatility-scaled momentum and 19.2% PnL (1.03 Sharpe) under mean reversion.",
     "evidence_page": "pp.18-25 (Tables 3-6)",
     "headline_fee_status": "Net of Realistic / Explicit Fees",
-    "net_sharpe_after_fees": 1.56
+    "net_sharpe_after_fees": 1.56,
+    "citations_num": 0
   },
   {
     "id": "quantum_arbitrage_qaoa_25",
@@ -4554,7 +4700,8 @@
     "metric_context": "Evaluating static 4-to-6 currency FX rate graphs via D-Wave quantum annealing and Qiskit QAOA without transaction fees, D-Wave QUBO identifies optimal arbitrage cycles up to 1.003929 gross multiplier whereas QAOA returns suboptimal paths.",
     "evidence_page": "pp.3-6 (Tables II-IV)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "alpha2_drl_mcts_24",
@@ -4585,7 +4732,8 @@
     "metric_context": "Over 2021-2023 on CSI 300 and CSI 500, Alpha² achieves 0.0576 and 0.0612 IC with lower inter-alpha correlation (0.1376) and leads the CSI 300 top-50/drop-5 cumulative reward curve, though exact return, Sharpe, and MDD numbers are not tabulated.",
     "evidence_page": "pp.7-9 (Tables 4-5, Fig. 4)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "quantum_walks_returns_24",
@@ -4616,7 +4764,8 @@
     "metric_context": "De Backer et al. (arXiv:2403.19502, Physica A 2025) study discrete-time quantum walks to capture fat tails and asymmetry in financial return distributions without trading backtests.",
     "evidence_page": "arXiv:2403.19502 / Catalog Metadata",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "kernel_3prf_24",
@@ -4647,7 +4796,8 @@
     "metric_context": "Across 1,408 quarterly FRED-QD forecasting tasks (176 series over 8 horizons), Kernel 3PRF ranks first in out-of-sample R² in 51.14% of all tests and 67.19% of long-horizon tests, achieving 0.781 OOS R² on the S&P 500 at h=12.",
     "evidence_page": "pp.18-29 (Tables 3-9), p.31 (Table 10)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "cryptorlpm_onchain_23",
@@ -4678,7 +4828,8 @@
     "metric_context": "Backtested on 6-hour OHLCV and on-chain metrics from March to September 2022 without stated trading fees, CryptoRLPM achieves positive accumulated returns of 31.26%-79.87% and Sortino ratios of 0.87-1.39 across three portfolios while BTC fell 51.88%.",
     "evidence_page": "pp.8-10 (Tables 1-2)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "deep_hedging_ivs_godin25",
@@ -4709,7 +4860,8 @@
     "metric_context": "Evaluated on 100,000 JIVR-simulated paths and 4,134 historical S&P 500 straddles (2020-2023) with 5 bps equity and 50 bps option costs, IV-surface-informed deep hedging lowers SMSE and CVaR95% tail risk versus delta-gamma hedging.",
     "evidence_page": "pp.12-16 (Fig. 1), pp.28-31 (Figs. 10-12)",
     "headline_fee_status": "Realistic / Explicit Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "lora_dt_trading_icaif24",
@@ -4740,7 +4892,8 @@
     "metric_context": "Over the ~335-day DJIA out-of-sample test period (Jul 2020-Oct 2021), DT-LoRA-GPT2 achieves up to 47.98% cumulative return, 2.22 Sharpe ratio, and 9.47% maximum drawdown (under DDPG expert trajectories), consistently outperforming random weight initialization.",
     "evidence_page": "pp.4-8 (Table 2, Fig. 3)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "vit_volatility_ivs_2025",
@@ -4771,7 +4924,8 @@
     "metric_context": "Trained on OptionMetrics equity implied volatility surfaces to forecast 30-day realized volatility, the 1.7M-parameter Vision Transformer achieves an out-of-sample R² of 0.41 on 2022 data while 0.17M-0.5M ViTs reach R² = 0.37 with only four training years.",
     "evidence_page": "pp.3-4 (Figs. 3-4, Tables 1-3), p.8 (Appendix A)",
     "headline_fee_status": "N/A (Non-Trading)",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   },
   {
     "id": "tft_crypto_categorization_24",
@@ -4802,6 +4956,7 @@
     "metric_context": "Over a 2-week zero-fee LTC-USDT test (Aug-Sep 2023) on 7-minute aggregated candles where buy-and-hold fell 1.99%, the subseries-categorized TFT system yields +4.08% (without selector) and +3.16% (with Markov selector) cumulative return.",
     "evidence_page": "pp.12-17 (Tables 1-2)",
     "headline_fee_status": "Zero / Unspecified Fees",
-    "net_sharpe_after_fees": null
+    "net_sharpe_after_fees": null,
+    "citations_num": 0
   }
 ]

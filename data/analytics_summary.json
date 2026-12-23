@@ -83,6 +83,83 @@
     "max_net_of_fee_sharpe": 3.39,
     "max_zero_or_unspecified_fee_sharpe": 8.21
   },
+  "popularity_vs_claims_analytics": {
+    "stars_vs_claimed_sharpe": {
+      "n": 13,
+      "spearman_rho": 0.129,
+      "pearson_r": 0.502
+    },
+    "citations_vs_claimed_sharpe": {
+      "n": 13,
+      "spearman_rho": 0.03,
+      "pearson_r": -0.226
+    },
+    "citations_vs_claimed_mdd": {
+      "n": 9,
+      "spearman_rho": 0.471,
+      "pearson_r": 0.862
+    },
+    "stars_vs_realistic_fee_indicator": {
+      "n": 59,
+      "spearman_rho": -0.229
+    },
+    "claimed_mdd_vs_claimed_sharpe": {
+      "n": 21,
+      "spearman_rho": -0.518
+    },
+    "cohorts": [
+      {
+        "cohort": "High-Star Repos (>= 1,000 Stars)",
+        "trading_studies": 7,
+        "realistic_fee_pct": 28.6,
+        "median_claimed_sharpe": 1.74,
+        "median_claimed_mdd_pct": 9.5
+      },
+      {
+        "cohort": "Mid-Star Repos (1–999 Stars)",
+        "trading_studies": 15,
+        "realistic_fee_pct": 26.7,
+        "median_claimed_sharpe": 1.53,
+        "median_claimed_mdd_pct": 8.1
+      },
+      {
+        "cohort": "Zero-Star Pure Academic Papers",
+        "trading_studies": 37,
+        "realistic_fee_pct": 48.6,
+        "median_claimed_sharpe": 1.56,
+        "median_claimed_mdd_pct": 10.1
+      },
+      {
+        "cohort": "High-Citation (>= 500 Cit.)",
+        "trading_studies": 7,
+        "realistic_fee_pct": 42.9,
+        "median_claimed_sharpe": 1.35,
+        "median_claimed_mdd_pct": 31.6
+      },
+      {
+        "cohort": "Mid-Citation (50–499 Cit.)",
+        "trading_studies": 18,
+        "realistic_fee_pct": 44.4,
+        "median_claimed_sharpe": 2.65,
+        "median_claimed_mdd_pct": 10.8
+      },
+      {
+        "cohort": "Recent / Frontier (<50 / Unlisted)",
+        "trading_studies": 34,
+        "realistic_fee_pct": 38.2,
+        "median_claimed_sharpe": 1.65,
+        "median_claimed_mdd_pct": 9.7
+      }
+    ]
+  },
+  "claimed_vs_recalculated_analytics": {
+    "n_paradigms_tested": 11,
+    "n_paired_sharpe": 9,
+    "claimed_vs_recalc_sharpe_spearman_rho": -0.586,
+    "mean_sharpe_gap": -1.25,
+    "confirmed_or_outperformed_count": 7,
+    "falsified_count": 4
+  },
   "top_15_keytexts": [
     {
       "term": "Bitcoin & Crypto Markets",
