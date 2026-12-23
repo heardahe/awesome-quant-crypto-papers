@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency catalog validator and analytics summary script for `awesome-quant-crypto-papers`."""
+"""Zero-dependency catalog & benchmark dataset validator for `awesome-quant-crypto-papers`."""
 
 from __future__ import annotations
 
@@ -13,6 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "data" / "catalog.csv"
 JSON_PATH = ROOT / "data" / "catalog.json"
+BM_CSV_PATH = ROOT / "data" / "claimed_benchmarks.csv"
+BM_JSON_PATH = ROOT / "data" / "claimed_benchmarks.json"
+SUMMARY_PATH = ROOT / "data" / "analytics_summary.json"
 
 REQUIRED_FIELDS = (
     "id",
@@ -30,10 +33,22 @@ REQUIRED_FIELDS = (
     "reputation_tier",
 )
 
+REQUIRED_BM_FIELDS = (
+    "id",
+    "evaluation_type",
+    "primary_assets_tested",
+    "data_frequency",
+    "test_period",
+    "fee_assumption_category",
+    "fee_assumption_detail",
+    "metric_context",
+    "evidence_page",
+)
+
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Validate and summarize the 155-item quant/crypto research catalog.")
-    ap.add_argument("--check", action="store_true", help="Run strict schema, URL, and hygiene assertions")
+    ap = argparse.ArgumentParser(description="Validate and summarize the 155-item quant/crypto research catalog and claimed benchmarks.")
+    ap.add_argument("--check", action="store_true", help="Run strict schema, URL, parity, and hygiene assertions")
     args = ap.parse_args()
 
     records = json.loads(JSON_PATH.read_text(encoding="utf-8"))
@@ -41,6 +56,15 @@ def main() -> int:
         csv_rows = list(csv.DictReader(f))
 
     assert len(records) == len(csv_rows) and len(records) >= 150, f"Row mismatch: json={len(records)} csv={len(csv_rows)}"
+
+    benchmarks = json.loads(BM_JSON_PATH.read_text(encoding="utf-8"))
+    with BM_CSV_PATH.open("r", encoding="utf-8", newline="") as f:
+        bm_csv_rows = list(csv.DictReader(f))
+
+    assert len(benchmarks) == len(bm_csv_rows) == len(records), (
+        f"Benchmark row mismatch: bm_json={len(benchmarks)} bm_csv={len(bm_csv_rows)} catalog={len(records)}"
+    )
+    assert [b["id"] for b in benchmarks] == [r["id"] for r in records], "Catalog/Benchmark ID alignment mismatch"
 
     if args.check:
         seen_ids = set()
@@ -53,19 +77,34 @@ def main() -> int:
             assert re.search(r'(^|[\s|"])papers/\d{4}_', blob) is None, f"Local PDF path leaked in {r['id']}"
             assert re.search(r"[/\\](?:Users|home)[/\\]", blob) is None, f"Local filesystem path leaked in {r['id']}"
             assert "pdf_path" not in r, f"Disallowed local pdf_path key in {r['id']}"
-        print(f"[PASS] Verified {len(records)} English catalog entries (0 local paths, 0 duplicate IDs, CSV/JSON parity OK).")
+
+        for b in benchmarks:
+            for k in REQUIRED_BM_FIELDS:
+                assert k in b and str(b[k]).strip() != "", f"Missing/empty benchmark key {k} in {b.get('id')}"
+            blob = json.dumps(b, ensure_ascii=False)
+            assert re.search(r'(^|[\s|"])papers/\d{4}_', blob) is None, f"Local PDF path leaked in benchmark {b['id']}"
+            assert re.search(r"[/\\](?:Users|home)[/\\]", blob) is None, f"Local filesystem path leaked in benchmark {b['id']}"
+
+        assert SUMMARY_PATH.exists(), "Missing data/analytics_summary.json"
+        summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+        assert summary["total_entries"] == len(records), "analytics_summary.json total_entries mismatch"
+        print(
+            f"[PASS] Verified {len(records)} English catalog & claimed-benchmark entries "
+            f"(0 local paths, 0 duplicate IDs, CSV/JSON/Summary parity OK)."
+        )
 
     fam_cnt = Counter(r["model_family"] for r in records)
-    yr_cnt = Counter(str(r["year"]) for r in records)
     n_gh = sum(1 for r in records if r.get("repo_url"))
     n_paper = sum(1 for r in records if r.get("paper_url"))
-    print(f"Total Curated Entries : {len(records)} | Public Paper Links: {n_paper} | GitHub Repos: {n_gh}")
+    n_sr = sum(1 for b in benchmarks if b.get("claimed_sharpe_num") is not None)
+    n_ret = sum(1 for b in benchmarks if b.get("claimed_return_pct_num") is not None)
+    print(
+        f"Total Curated Entries : {len(records)} | Public Paper Links: {n_paper} | "
+        f"GitHub Repos: {n_gh} | Verified Sharpe Claims: {n_sr} | Return Claims: {n_ret}"
+    )
     print("\nModel Families:")
     for fam, cnt in fam_cnt.most_common():
         print(f"  - {fam}: {cnt}")
-    print("\nRecent Years (2020-2026):")
-    for y in sorted(k for k in yr_cnt if k >= "2020"):
-        print(f"  - {y}: {yr_cnt[y]}")
     return 0
 
 

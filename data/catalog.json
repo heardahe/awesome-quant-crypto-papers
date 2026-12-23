@@ -2933,9 +2933,9 @@
     "data_modality": "Implied Volatility Surface (IVS) & Options",
     "reputation_tier": "Tier 4: Frontier Academic & Specialist Models (Top Venues / Niche)",
     "arxiv_id": "2304.13128",
-    "paper_url": "https://arxiv.org/abs/2304.13128",
+    "paper_url": "https://arxiv.org/abs/2203.01664",
     "repo_url": "https://github.com/milenavuletic/VolGAN",
-    "public_links": "https://arxiv.org/abs/2304.13128 | https://github.com/milenavuletic/VolGAN",
+    "public_links": "https://arxiv.org/abs/2203.01664 | https://github.com/milenavuletic/VolGAN",
     "github_stars": 118,
     "github_forks": 39
   },
@@ -3122,9 +3122,9 @@
     "data_modality": "OHLCV / Multivariate Time Series",
     "reputation_tier": "Tier 4: Frontier Academic & Specialist Models (Top Venues / Niche)",
     "arxiv_id": "2412.03657",
-    "paper_url": "https://arxiv.org/abs/2412.03657",
+    "paper_url": "https://arxiv.org/abs/2403.19502",
     "repo_url": null,
-    "public_links": "https://arxiv.org/abs/2412.03657",
+    "public_links": "https://arxiv.org/abs/2403.19502",
     "github_stars": null,
     "github_forks": null
   },

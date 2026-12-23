@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Awesome Quant & Crypto AI Research: Curated 155-Paper Knowledge Base and Comparative Empirical Benchmark Analytics"
+message: "If you use this curated catalog, comparative benchmark dataset, or analytical tooling in your research, please cite this repository."
+type: dataset
+authors:
+  - alias: "heardahe"
+repository-code: "https://github.com/heardahe/awesome-quant-crypto-papers"
+url: "https://github.com/heardahe/awesome-quant-crypto-papers"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-23"
+keywords:
+  - quantitative-finance
+  - algorithmic-trading
+  - cryptocurrency
+  - bitcoin
+  - financial-ai
+  - multi-agent-llm
+  - time-series-foundation-models
+  - limit-order-book
+  - deep-reinforcement-learning
+  - quantum-finance
+  - implied-volatility-surface
+  - path-signatures
+  - awesome-list
+  - literature-review

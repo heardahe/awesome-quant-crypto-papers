@@ -3,36 +3,85 @@
 [![Catalog CI](https://github.com/heardahe/awesome-quant-crypto-papers/actions/workflows/validate_catalog.yml/badge.svg)](https://github.com/heardahe/awesome-quant-crypto-papers/actions/workflows/validate_catalog.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![No Copyrighted PDFs](https://img.shields.io/badge/Links-Public%20arXiv%20%26%20GitHub%20Only-blue)](#)
+[![Benchmark Engine](https://img.shields.io/badge/Empirical%20Engine-crypto--mesoscale--alpha-10b981)](https://github.com/heardahe/crypto-mesoscale-alpha)
 
-> **Curated knowledge base of 155 high-reputation academic papers and open-source frameworks across Quantitative Finance, Crypto / Perpetual Futures, Limit Order Book (LOB) Microstructure, Foundation Time-Series Models, Convex Portfolio Control, and Financial AI Agents.**
->
-> **No copyrighted PDFs are hosted here** — every entry links strictly to official arXiv, publisher, or open-source GitHub URLs.
+**`awesome-quant-crypto-papers` is a curated, machine-readable knowledge base and comparative empirical benchmark audit of 155 high-reputation academic papers and open-source frameworks in Quantitative Finance, Cryptocurrency & Perpetual Futures, Limit Order Book (LOB) Microstructure, Time-Series Foundation Models (TSFMs), Multi-Agent Financial LLMs, Convex Portfolio Control, and Quantum Finance.**
+
+> **No copyrighted PDFs are hosted here** — every entry links strictly to official arXiv, journal DOI, or open-source GitHub URLs. All numerical Sharpe ratios, returns, drawdowns, and fee assumptions in the comparative benchmark dataset were extracted verbatim from primary publications.
+
+## Contents
+
+- [Dataset & Benchmark Audit Snapshot](#dataset--benchmark-audit-snapshot)
+- [Comparative Literature Analytics & Fee Illusion Audit](#comparative-literature-analytics--fee-illusion-audit)
+- [Coverage by Model Family](#coverage-by-model-family)
+- [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
+- [Companion Empirical Benchmark Framework](#companion-empirical-benchmark-framework)
+- [Full Curated Index (`N = 155`)](#full-curated-index-n--155)
+- [Validation & Reproducibility](#validation--reproducibility)
 
 ---
 
-## Dataset Snapshot
+## Dataset & Benchmark Audit Snapshot
 
-- **Total Curated Entries:** `155`
-- **Public Academic Paper Links (arXiv / DOI / Venue):** `137`
-- **Open-Source GitHub Repositories:** `72`
-- **Structured Machine-Readable Exports:** [`data/catalog.csv`](data/catalog.csv) · [`data/catalog.json`](data/catalog.json)
-- **Automated Validation:** `python scripts/validate_and_summarize.py --check`
+- **Total Curated Entries:** **`155`** (`137` Public Paper Links · `72` Open-Source GitHub Repositories)
+- **Verified Author-Reported Benchmark Dataset:** **`30`** Sharpe ratio claims (`27` standard annualized + `3` non-standard/daily/trajectory), **`40`** percentage return claims, **`25`** maximum drawdown (`MDD`) claims, and **`59`** trading/hedging fee-assumption audits.
+- **Full Comparative Analytical Report (5 Charts + Head-to-Head Tables):** [`docs/COMPARATIVE_LITERATURE_ANALYTICS.md`](docs/COMPARATIVE_LITERATURE_ANALYTICS.md)
+- **Interactive Filterable Web Explorer (Zero-Backend HTML):** [`docs/index.html`](docs/index.html)
+- **Structured Machine-Readable Exports:** [`data/catalog.csv`](data/catalog.csv) · [`data/catalog.json`](data/catalog.json) · [`data/claimed_benchmarks.csv`](data/claimed_benchmarks.csv) · [`data/claimed_benchmarks.json`](data/claimed_benchmarks.json) · [`data/analytics_summary.json`](data/analytics_summary.json)
 
-### Coverage by Model Family
+---
 
-| Model Family | Count |
-| :--- | :---: |
-| Quantum Finance, QML / QDL & Quantum Mathematics | `20` |
-| Mesoscale (1h–8h) Mathematical Trading, Path Signatures & Singular Control | `20` |
-| Transformers & Time-Series Foundation Models (TSFM) | `18` |
-| Outcome-Driven Feature Discovery, Multi-Horizon Alpha & Causal Screening | `18` |
-| Changepoint Detection (CPD), Optimal Stopping, Hawkes & Leverage Control | `16` |
-| Multi-Agent & Financial LLMs (FinLLM) | `13` |
-| Deep RL & RL-Transformer Hybrids | `13` |
-| GBDT, Tabular ML & Statistical / Deep Forecasting | `12` |
-| Backtesting, Execution & Portfolio Infrastructure | `10` |
-| Implied Volatility Surfaces (IVS), Deep Hedging & Neural SDEs | `8` |
-| LOB Microstructure & High-Frequency Deep Learning | `7` |
+## Comparative Literature Analytics & Fee Illusion Audit
+
+A major pitfall in quantitative AI research is comparing zero-fee short-window equity Sharpe ratios against net-of-cost multi-year crypto benchmarks. Our verbatim audit across all 155 works quantifies the **Fee Illusion**:
+
+- **49% (`29 / 59`)** of empirical trading/hedging papers in the catalog assume **zero or unspecified transaction costs**, reporting annualized Sharpe ratios up to **`8.21`** (`TradingAgents`, 3m AAPL) and **`5.47`** (`Alpha-GPT`).
+- **41% (`24 / 59`)** enforce **realistic/explicit fees (`>=5 bps`)**, where verified net-of-fee annualized Sharpe ratios cluster around a median of **`1.22`** (max `3.39`), with severe gross-to-net collapse whenever turnover is unconstrained (*Momentum Transformer*: `2.62` at `0 bps` → `-0.35` at `3 bps`; *Deep Momentum Networks*: `2.91` at `0 bps` → `0.91` at `10 bps`).
+
+![Author-reported Sharpe ratio leaderboard colored by fee regime, friction transparency breakdown across 59 trading papers, and claimed return vs maximum drawdown scatter map](docs/figures/05_claimed_performance_landscape.png)
+
+![Document-frequency weighted concept cloud across 155 curated quantitative finance and crypto AI works](docs/figures/01_keytext_wordcloud.png)
+
+👉 **Read the full 5-chart analysis, Gross-to-Net Friction Collapse Table, and Head-to-Head Crypto / Equities / Forecasting Claim Tables in [`docs/COMPARATIVE_LITERATURE_ANALYTICS.md`](docs/COMPARATIVE_LITERATURE_ANALYTICS.md).**
+
+---
+
+## Coverage by Model Family
+
+| Model Family | Count | Share |
+| :--- | :---: | :---: |
+| Quantum Finance, QML / QDL & Quantum Mathematics | `20` | `12.9%` |
+| Mesoscale (1h–8h) Mathematical Trading, Path Signatures & Singular Control | `20` | `12.9%` |
+| Transformers & Time-Series Foundation Models (TSFM) | `18` | `11.6%` |
+| Outcome-Driven Feature Discovery, Multi-Horizon Alpha & Causal Screening | `18` | `11.6%` |
+| Changepoint Detection (CPD), Optimal Stopping, Hawkes & Leverage Control | `16` | `10.3%` |
+| Multi-Agent & Financial LLMs (FinLLM) | `13` | `8.4%` |
+| Deep RL & RL-Transformer Hybrids | `13` | `8.4%` |
+| GBDT, Tabular ML & Statistical / Deep Forecasting | `12` | `7.7%` |
+| Backtesting, Execution & Portfolio Infrastructure | `10` | `6.5%` |
+| Implied Volatility Surfaces (IVS), Deep Hedging & Neural SDEs | `8` | `5.2%` |
+| LOB Microstructure & High-Frequency Deep Learning | `7` | `4.5%` |
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+### Which quantitative trading papers report the highest net-of-fee Sharpe ratios?
+Among papers enforcing realistic explicit transaction costs (`>=5 bps` or exchange spread + fees), the highest verified annualized net Sharpe claims in this corpus are **AutoAlpha** (`SR 3.39` on CSI 800 at `30 bps` rebalance cost), **Fundamentals of Perpetual Futures** (`SR 3.27` on BTC spot-perp basis under high Binance fee + spread, down from `11.65` zero-fee), **Passerini & Vázquez** (`SR 2.42` synthetic HJB limit-order control), **Microsoft R&D-Agent-Quant** (`SR 1.74` CSI 300 / `2.17` CSI 500 net of explicit exchange fees), **BTC Whale Synthesizer** (`SR 1.56` at `10 bps`), **cryptoMAS** (`SR 1.50` at `10 bps`), and **Bysik & Ślepaczuk (2026)** (`SR 1.09` hourly BTC at `10 bps`).
+
+### Why are claimed Sharpe ratios across quant papers not directly comparable?
+Four structural factors distort raw comparisons: **(1) Transaction costs** (49% of trading papers omit or leave fees unspecified), **(2) Test window length and bull-market bias** (e.g., 3-month single-stock windows vs 5+ year multi-regime crypto cycles), **(3) Non-standard Sharpe formulas** (such as multi-period trajectory Sharpe in quantum portfolio papers, per-trade 50-day Sharpe, or non-annualized daily Sharpe), and **(4) Selection bias** (multiple testing without `Deflated Sharpe Ratio` or `Purged CSCV PBO` correction).
+
+### What are the most starred open-source frameworks for algorithmic and crypto trading?
+The top community-adopted repositories in this 155-item catalog include **TradingAgents** (`121,978` ⭐), **OpenBB** (`75,328` ⭐), **AI Hedge Fund** (`64,631` ⭐), **Freqtrade / FreqAI** (`56,762` ⭐), **Microsoft Qlib** (`50,213` ⭐), **Kronos** (`47,610` ⭐), **CCXT** (`44,857` ⭐), **Google TimesFM** (`35,399` ⭐), and **NautilusTrader** (`31,455` ⭐).
+
+---
+
+## Companion Empirical Benchmark Framework
+
+To see how key mathematical ideas from this catalog (*Path Signatures*, *Online Statistical Jump Models*, *Boyd Multi-Period Convex MPC*, *Market-Neutral Perpetual Carry-Momentum*, *`S=16` Purged CSCV PBO*, and *Honest DSR*) perform when audited end-to-end on real `2020–2026` Binance USDT-M perpetual data under `BINANCE_VIP0_REALISTIC` fees and `1m` liquidation physics, see our companion open-source engine:
+
+- **[`heardahe/crypto-mesoscale-alpha`](https://github.com/heardahe/crypto-mesoscale-alpha)** — `MesoSig-MPC` (`5.57Y SR 1.68`) + `14-Coin XS-CarryMom-MN` (`SR 1.08`, `2Y PBO 24.7%`) → `OrthoCrypto-50/50` (`SR 1.96`, `MDD 15.8%`, `ρ = +0.024`).
 
 ---
 
@@ -179,7 +228,7 @@
 | 137 | **FactorGCL: A Hypergraph-Based Factor Model with Temporal Residual Contrastive Learning (AAAI 2025)** | Temporal Residual Contrastive Learning, Hypergraph Neural Network, Latent Factor Discovery | AAAI 2025 \| Hypergraph Residual Factor Learning | [Paper](https://arxiv.org/abs/2502.05218) |
 | 138 | **The Cross-Sectional Stock Return Predictions via Quantum Neural Network and Tensor Network (2023)** | Quantum Neural Network (NISQ VQC), Matrix Product States (MPS) Tensor Network, Cross-Sectional Stock Return Prediction & Long-Short Portfolio | arXiv 2023 \| Cross-Sectional Return & Long-Short Portfolio Alpha (QNN + Tensor Network) | [Paper](https://arxiv.org/abs/2304.12501) |
 | 139 | **Quantum Spatial-Periodic Harmonic Model for Stock Markets — Schrödinger & Quantum Mechanics in Finance (Meng et al.)** (2014) | Quantum Mechanics Wave Function, Schrödinger Equation & Energy Band Theory, Quantum Harmonic Oscillator Return Distribution | Physica A / Quantum Econophysics \| Schrödinger & Quantum Harmonic Oscillator | [Paper](https://arxiv.org/abs/1405.4490) |
-| 140 | **VolGAN: A Generative Model for Arbitrage-Free Implied Volatility Surfaces (Vuletić & Cont, 2024)** | Conditional Generative Adversarial Networks (Conditional GAN), Arbitrage-Regularized IVS Dynamics, Joint Return-Volatility Surface Simulation | Applied Mathematical Finance 2024 (Oxford — Rama Cont) \| 60+ Citations \| ⭐ 118 Stars \| 🍴 39 Forks | [Paper](https://arxiv.org/abs/2304.13128) · [GitHub](https://github.com/milenavuletic/VolGAN) |
+| 140 | **VolGAN: A Generative Model for Arbitrage-Free Implied Volatility Surfaces (Vuletić & Cont, 2024)** | Conditional Generative Adversarial Networks (Conditional GAN), Arbitrage-Regularized IVS Dynamics, Joint Return-Volatility Surface Simulation | Applied Mathematical Finance 2024 (Oxford — Rama Cont) \| 60+ Citations \| ⭐ 118 Stars \| 🍴 39 Forks | [Paper](https://arxiv.org/abs/2203.01664) · [GitHub](https://github.com/milenavuletic/VolGAN) |
 | 141 | **Quantum-Inspired Tensor Neural Networks for High-Dimensional Option Pricing (2024)** | Tensor Neural Networks (TNN), Many-Body Quantum Entanglement Mathematics (MPS / Tensor Train), High-Dimensional Heston & Black-Scholes PDEs | arXiv 2024 \| Quantum-Inspired Tensor Neural Networks (Quantum Mathematics on Classical GPUs) | [Paper](https://arxiv.org/abs/2212.14076) |
 | 142 | **TLOB: A Novel Transformer Model with Dual Attention for Price Trend Prediction with Limit Order Book Data (2025)** | Dual-Attention Transformer (Spatial Level Attention + Temporal Flow Attention), Bilinear Normalization, Limit Order Book (LOB) Microstructure | arXiv 2025 (TU Munich — High-Frequency LOB Transformer) \| ⭐ 184 Stars \| 🍴 49 Forks | [Paper](https://arxiv.org/abs/2502.15757) · [GitHub](https://github.com/LeonardoBerti00/TLOB) |
 | 143 | **Quantum-Enhanced Forecasting for Deep Reinforcement Learning in Algorithmic Trading (2025)** | Quantum LSTM (QLSTM), Quantum Asynchronous Advantage Actor-Critic (QA3C), Variational Quantum Circuits (VQC), FX Algorithmic Trading | arXiv 2025 \| Hybrid QLSTM + Quantum A3C Algorithmic Trading | [Paper](https://arxiv.org/abs/2509.09176) |
@@ -188,7 +237,7 @@
 | 146 | **Forecasting Bitcoin Volatility Spikes from Whale Transactions and CryptoQuant Data Using Synthesizer Transformer (2022)** | Synthesizer Transformer, Bitcoin On-Chain Data (CryptoQuant Exchange Inflow/Outflow, Miner Reserve, MVRV/SOPR), Whale Alert Transactions | arXiv 2022 (SUTD) \| Bitcoin Whale & CryptoQuant On-Chain Transformer \| ⭐ 29 Stars \| 🍴 9 Forks | [Paper](https://arxiv.org/abs/2211.08281) · [GitHub](https://github.com/dorienh/bitcoin_synthesizer) |
 | 147 | **Currency Arbitrage Optimization Using Quantum Annealing, QAOA and Constraint Mapping (2025)** | Quantum Approximate Optimization Algorithm (QAOA), Quantum Annealing (QUBO), Multi-Step Graph Currency & Crypto Arbitrage Cycles | arXiv 2025 \| Currency/Asset Arbitrage via QAOA & Quantum Annealing | [Paper](https://arxiv.org/abs/2502.15742) |
 | 148 | **Alpha²: Discovering Logical Formulaic Alphas using Deep Reinforcement Learning (2024)** | Deep RL, Monte Carlo Tree Search (MCTS), Dimensional Analysis, Formulaic Feature Mining | arXiv 2024 \| DRL-MCTS Logical Alpha Discovery | [Paper](https://arxiv.org/abs/2406.16505) |
-| 149 | **On the Potential of Quantum Walks for Modeling Financial Return Distributions (2024)** | Discrete-Time Quantum Walk, Quantum Superposition & Interference, Asymmetric Tail Modeling | arXiv 2024 \| Quantum Walk Mathematics & Financial Returns | [Paper](https://arxiv.org/abs/2412.03657) |
+| 149 | **On the Potential of Quantum Walks for Modeling Financial Return Distributions (2024)** | Discrete-Time Quantum Walk, Quantum Superposition & Interference, Asymmetric Tail Modeling | arXiv 2024 \| Quantum Walk Mathematics & Financial Returns | [Paper](https://arxiv.org/abs/2403.19502) |
 | 150 | **Kernel Three-Pass Regression Filter (K3PRF) for Nonlinear High-Dimensional Forecasting (2024)** | Three-Pass Regression Filter (3PRF), RKHS Kernel Methods, Return-Supervised Latent Factors | arXiv 2024 \| Nonlinear Supervised Factor Filter | [Paper](https://arxiv.org/abs/2405.07292) |
 | 151 | **CryptoRLPM: A Scalable Reinforcement Learning System Using On-Chain Data for Cryptocurrency Portfolio Management (2023)** | Deep Reinforcement Learning, Bitcoin & Crypto On-Chain Network Metrics, Convolutional-Attention Policy Network, Dynamic Portfolio Management | arXiv 2023 (Univ. of Tsukuba) \| On-Chain + Deep RL Portfolio | [Paper](https://arxiv.org/abs/2307.01599) |
 | 152 | **Deep Hedging with Options Using the Implied Volatility Surface (François, Gauthier, Godin & Pérez-Mendoza, 2025)** | Deep RL Hedging, Full Implied Volatility Surface State Space, Variance Risk Premium & Multi-Option Instruments | arXiv 2025 (HEC Montréal & Concordia Univ.) | [Paper](https://arxiv.org/abs/2504.06208) |
@@ -198,12 +247,16 @@
 
 ---
 
-## Validation & Usage
+## Validation & Reproducibility
 
 ```bash
+# Validate 155-row schema parity, public URLs, and zero local filesystem paths
 python scripts/validate_and_summarize.py --check
+
+# Regenerate all 5 dark-slate figures, analytics_summary.json, and docs/index.html
+python scripts/build_analytics.py
 ```
 
 ## License
 
-Metadata and validation scripts are released under the [MIT License](LICENSE). All linked papers and repositories remain the intellectual property of their respective authors.
+Metadata, comparative benchmark annotations, analytics scripts, and visual figures are released under the [MIT License](LICENSE). All linked academic papers and open-source repositories remain the intellectual property of their respective authors.

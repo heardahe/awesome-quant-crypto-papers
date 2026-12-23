@@ -1,0 +1,193 @@
+{
+  "total_entries": 155,
+  "paper_links_count": 137,
+  "github_repos_count": 72,
+  "item_types": {
+    "paper": 83,
+    "paper+repo": 53,
+    "repo": 19
+  },
+  "model_families": {
+    "Quantum Finance, QML / QDL & Quantum Mathematics": 20,
+    "Mesoscale (1h–8h) Mathematical Trading, Path Signatures & Singular Control": 20,
+    "Transformers & Time-Series Foundation Models (TSFM)": 18,
+    "Outcome-Driven Feature Discovery, Multi-Horizon Alpha & Causal Screening": 18,
+    "Changepoint Detection (CPD), Optimal Stopping, Hawkes & Leverage Control": 16,
+    "Multi-Agent & Financial LLMs (FinLLM)": 13,
+    "Deep RL & RL-Transformer Hybrids": 13,
+    "GBDT, Tabular ML & Statistical / Deep Forecasting": 12,
+    "Backtesting, Execution & Portfolio Infrastructure": 10,
+    "Implied Volatility Surfaces (IVS), Deep Hedging & Neural SDEs": 8,
+    "LOB Microstructure & High-Frequency Deep Learning": 7
+  },
+  "granular_algorithms": {
+    "Stochastic / Bayesian / Generative (SDE-GAN)": 54,
+    "Backtesting, Execution & Portfolio Risk": 48,
+    "Multi-Scale / Multi-Period Time Series": 44,
+    "Deep RL (PPO / SAC / DQN / Offline RL)": 43,
+    "Transformer / Self-Attention": 41,
+    "Path Signatures, Singular Control & MPC": 37,
+    "CNN & Limit Order Book (LOB) Microstructure": 28,
+    "Causal Invariance, FDR / Knockoffs & PBO/DSR": 25,
+    "Quantum Finance / QML / Tensor Networks": 23,
+    "Foundation Models & Zero-Shot Forecasting": 22,
+    "LLM & Multi-Agent Orchestration": 21,
+    "LSTM / RNN Sequence Models": 15,
+    "GBDT & Tree Ensembles (LightGBM / XGBoost)": 14,
+    "LoRA, CoT & Reflective Agents": 12,
+    "Automated Alpha / Feature Discovery & MCTS": 10,
+    "Intrinsic Time, DMD, Jump Models & TDA": 5,
+    "Decision-Focused Learning (SPO / DFL)": 3
+  },
+  "target_markets": {
+    "Multi-Asset (Crypto + Equities + Futures)": 57,
+    "Equities & General Financial / RL": 55,
+    "Bitcoin & Crypto-Focused": 31,
+    "Options & Volatility Derivatives": 12
+  },
+  "data_modalities": {
+    "OHLCV / Multivariate Time Series": 95,
+    "L2/L3 Limit Order Book (LOB)": 20,
+    "Cross-Sectional Alpha Factors & Tabular Data": 16,
+    "Multimodal (Text / News / Tabular + Price)": 12,
+    "On-Chain + Market / News (Crypto Multimodal)": 6,
+    "Implied Volatility Surface (IVS) & Options": 6
+  },
+  "reputation_tiers": {
+    "Tier 4: Frontier Academic & Specialist Models (Top Venues / Niche)": 75,
+    "Tier 3: High-Impact Benchmarks & References (1k–5k Stars / 300+ Citations)": 32,
+    "Tier 2: Industry & Academic Landmarks (5k–20k Stars / 1k+ Citations)": 31,
+    "Tier 1: Ecosystem Mega-Hits (20k+ Stars / 5k+ Citations)": 17
+  },
+  "evaluation_types": {
+    "Trading / Portfolio Backtest": 47,
+    "Theoretical / Mathematical / Methodology": 35,
+    "Forecasting / Predictive Signal": 30,
+    "Infrastructure / Software / Survey": 28,
+    "Derivatives Pricing / Hedging / Risk": 15
+  },
+  "fee_assumptions": {
+    "N/A (Non-Trading)": 96,
+    "Zero / Unspecified Fees": 29,
+    "Realistic / Explicit Fees": 24,
+    "Low / Optimistic Fees (<5 bps)": 6
+  },
+  "claimed_benchmark_stats": {
+    "total_sharpe_claims": 30,
+    "standard_annualized_sharpe_claims": 27,
+    "non_standard_sharpe_claims": 3,
+    "return_pct_claims": 40,
+    "mdd_pct_claims": 25,
+    "median_net_of_fee_sharpe": 1.22,
+    "median_zero_or_unspecified_fee_sharpe": 1.38,
+    "max_net_of_fee_sharpe": 3.39,
+    "max_zero_or_unspecified_fee_sharpe": 8.21
+  },
+  "top_15_keytexts": [
+    {
+      "term": "Bitcoin & Crypto Markets",
+      "group": "crypto",
+      "doc_count": 73,
+      "mentions": 234,
+      "weight": 126.08
+    },
+    {
+      "term": "Volatility & Regime Shifts",
+      "group": "vol",
+      "doc_count": 66,
+      "mentions": 163,
+      "weight": 112.08
+    },
+    {
+      "term": "Time-Series Forecasting",
+      "group": "data",
+      "doc_count": 48,
+      "mentions": 141,
+      "weight": 86.17
+    },
+    {
+      "term": "Deep RL (PPO / SAC / DQN)",
+      "group": "rl",
+      "doc_count": 48,
+      "mentions": 128,
+      "weight": 85.16
+    },
+    {
+      "term": "Portfolio & Risk Control",
+      "group": "metric",
+      "doc_count": 45,
+      "mentions": 100,
+      "weight": 78.75
+    },
+    {
+      "term": "Limit Order Book (LOB)",
+      "group": "crypto",
+      "doc_count": 34,
+      "mentions": 114,
+      "weight": 65.12
+    },
+    {
+      "term": "Backtesting & Live Execution",
+      "group": "infra",
+      "doc_count": 36,
+      "mentions": 77,
+      "weight": 64.39
+    },
+    {
+      "term": "Transformers & Attention",
+      "group": "model",
+      "doc_count": 32,
+      "mentions": 118,
+      "weight": 62.75
+    },
+    {
+      "term": "Stochastic SDE / Bayesian / GAN",
+      "group": "vol",
+      "doc_count": 33,
+      "mentions": 85,
+      "weight": 61.15
+    },
+    {
+      "term": "Sharpe & Risk-Adjusted Alpha",
+      "group": "metric",
+      "doc_count": 30,
+      "mentions": 38,
+      "weight": 51.6
+    },
+    {
+      "term": "Quantum Finance & QML/QRL",
+      "group": "model",
+      "doc_count": 20,
+      "mentions": 161,
+      "weight": 49.84
+    },
+    {
+      "term": "Alpha Factor Mining",
+      "group": "metric",
+      "doc_count": 23,
+      "mentions": 102,
+      "weight": 49.23
+    },
+    {
+      "term": "Funding Rate & Crypto Carry",
+      "group": "crypto",
+      "doc_count": 23,
+      "mentions": 92,
+      "weight": 48.31
+    },
+    {
+      "term": "Financial News & Sentiment",
+      "group": "llm",
+      "doc_count": 25,
+      "mentions": 48,
+      "weight": 46.22
+    },
+    {
+      "term": "Multi-Agent & FinLLM",
+      "group": "llm",
+      "doc_count": 21,
+      "mentions": 81,
+      "weight": 44.55
+    }
+  ]
+}
